@@ -3068,3 +3068,12 @@ section.ap .ic {
     url("../img/approach-bg.webp") type("image/webp")
   );
 }
+
+
+
+/* Homepage environment card icons */
+.ev .evt .ic {
+    stroke: #22D3EE;
+    stroke-width: 1.9;
+    background: rgba(34, 211, 238, 0.14);
+}
