@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Anmay Defence | Engineering the Future of Autonomous Defence</title>
+    <meta name="description" content="Anmay Defence develops indigenous autonomous defence technologies, including the S.T.R.I.K.E. counter-drone platform.">
+    <meta name="theme-color" content="#0B1220">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B1220'/%3E%3Cg fill='none' stroke='%2306B6D4' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3Cpath d='M12 12l6-6'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="gf" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    </noscript>
+    <script>document.documentElement.className='js';document.getElementById('gf').media='all'</script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261206">
+    <script src="assets/js/main.js?v=20261206" defer></script>
+  </head>
+  <body>
+    <!-- ===== SVG icon sprite (icons are referenced by id from the pages) ===== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="u"><circle cx="160" cy="150" r="62" opacity=".3"/><circle cx="160" cy="150" r="104" opacity=".15"/><path d="M118 192h84l-14-32h-56z" fill="#0B1220"/><path d="M160 160v-48"/><rect x="130" y="80" width="60" height="32" rx="9" fill="#0B1220"/><circle cx="160" cy="96" r="8"/><path d="M198 94l28-20M226 74a26 26 0 0 1 4 34"/></g>
+<symbol id="i1" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M17.5 14v7M14 17.5h7"/></symbol>
+<symbol id="i3" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i4" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i5" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i6" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i7" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i9" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+<symbol id="i10" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h8v17M14 9h4v12M9 8h2M9 12h2M9 16h2"/></symbol>
+<symbol id="i11" viewBox="0 0 24 24"><path d="M5 4h16v11H9l-5 4z"/></symbol>
+<symbol id="x-drone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M10.5 10.5 7.6 7.6M13.5 10.5l2.9-2.9M10.5 13.5l-2.9 2.9M13.5 13.5l2.9 2.9"/><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+<symbol id="x-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/></symbol>
+<symbol id="x-mountain" viewBox="0 0 24 24"><path d="M2.5 19 9 6.5l4.5 7.5 2.5-4 5.5 9z"/></symbol>
+<symbol id="x-swarm" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.9 7.8 6.6 15.7M13.1 7.8l4.3 7.9M8 18h8"/></symbol>
+<symbol id="x-nav" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="x-gpsoff" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10.2a6 6 0 0 0-12 0C6 15.8 12 21 12 21z"/><circle cx="12" cy="10.8" r="2.2"/><path d="M3.5 3.5l17 17"/></symbol>
+<symbol id="x-jam" viewBox="0 0 24 24"><path d="M12 12.5V21M9 21h6"/><circle cx="12" cy="10" r="1.8"/><path d="M8 6.2a5.5 5.5 0 0 0 0 7.6M16 6.2a5.5 5.5 0 0 1 0 7.6M5 3.4a9.5 9.5 0 0 0 0 13.2M19 3.4a9.5 9.5 0 0 1 0 13.2"/></symbol>
+<symbol id="x-arrows" viewBox="0 0 24 24"><path d="M12 9V3M9.5 5.5 12 3l2.5 2.5M12 15v6M9.5 18.5 12 21l2.5-2.5M9 12H3M5.5 9.5 3 12l2.5 2.5M15 12h6M18.5 9.5 21 12l-2.5 2.5"/></symbol>
+<symbol id="x-nodes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="M10 10.5 5.9 7.2M14 10.5l4.1-3.3M10 13.5l-4.1 3.3M14 13.5l4.1 3.3"/></symbol>
+<symbol id="x-scale" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-4M12 20v-8M17 20V8M14 4h3.5v3.5"/></symbol>
+<symbol id="x-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8V11c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.8L12 3z"/><path d="M8.8 11.6l2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="x-plane" viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.5.8 1.5 1.8V9l7.5 4.5v2l-7.5-2.2V18l2.5 1.8v1.7L12 20.5l-4 1v-1.7l2.5-1.8v-4.7L3 15.5v-2L10.5 9V4.3c0-1 .6-1.8 1.5-1.8z"/></symbol>
+<symbol id="x-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8.5 10.5h7M5 14c0 4 3 7 7 7s7-3 7-7M5 14l-2 2M19 14l2 2"/></symbol>
+<symbol id="x-factory" viewBox="0 0 24 24"><path d="M3.5 21V11l6 4v-4l6 4V4h5v17zM15.5 8.5h5M7 18h.01M12 18h.01"/></symbol>
+<symbol id="x-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-.5 8L19 10.5h-6l.5-8z"/></symbol>
+<symbol id="x-pylon" viewBox="0 0 24 24"><path d="M2 16h20M7 6v15M17 6v15M2 14c2.5 0 5-3 5-8M7 6c1.8 4 3.2 6 5 6s3.2-2 5-6M17 6c0 5 2.5 8 5 8"/></symbol>
+<symbol id="x-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="x-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="x-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+<symbol id="x-cube" viewBox="0 0 24 24"><path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+<symbol id="x-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3.5 2.2 5 5.5 5 9.5l-2.5 2.5h-5L7 12c0-4 1.5-7.3 5-9.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9.5 14.5 8 19M14.5 14.5 16 19M10.5 17h3"/></symbol>
+<symbol id="x-rover" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="5" rx="2.5"/><path d="M7 11V8h7l2 3M3 19h18M6.5 16v3M17.5 16v3"/></symbol>
+<symbol id="x-thermo" viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+<symbol id="x-track" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="x-wave" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+<symbol id="x-truck" viewBox="0 0 24 24"><path d="M2 17V7h11v10M13 10h4l4 3.5V17h-2M2 17h2M8 17h5"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+<symbol id="x-mode" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></symbol>
+<symbol id="x-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4.5h-4.5"/></symbol>
+<symbol id="x-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.8 3.8 0 0 1 17.5 18H7z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></symbol>
+<symbol id="x-id" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 3-6 6.5-6s6.5 2.2 6.5 6M16 11l2 2 4-4.5"/></symbol>
+<symbol id="x-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></symbol>
+<symbol id="x-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+<symbol id="x-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="x-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3v10l-6-3z"/></symbol>
+<symbol id="x-fiber" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+<symbol id="x-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="x-battery" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="17" height="9" rx="2"/><path d="M22 10.5v3M6 10.5v3M9.5 10.5v3"/></symbol>
+<symbol id="x-power" viewBox="0 0 24 24"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+<symbol id="x-sliders" viewBox="0 0 24 24"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+<symbol id="x-solar" viewBox="0 0 24 24"><path d="M4 19l2-9h12l2 9zM9 10l-1 9M15 10l1 9M5 14.5h14M12 2.5v3M5.5 4.5l1.8 2M18.5 4.5l-1.8 2"/></symbol>
+<symbol id="x-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="x-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5 3.8 3.8 0 0 1 17.5 15H7zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+<symbol id="x-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+<symbol id="x-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/></symbol>
+<symbol id="x-upgrade" viewBox="0 0 24 24"><path d="M12 21V8M6 13l6-6 6 6M5 3h14"/></symbol>
+<symbol id="x-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 12.5c0-1.2 1-2 2.2-2 1.3 0 1.8.9 1.8 2.2V16"/></symbol>
+<symbol id="x-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+</defs></svg>
+    <!-- ===== Header ===== -->
+    <header>
+      <a class="logo" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/></svg>ANMAY DEFENCE</a>
+      <nav class="links" aria-label="Main">
+        <a href="#home" data-p="home">Home</a>
+        <a href="#products" data-p="products">Products</a>
+        <a href="#about" data-p="about">About Us</a>
+        <a href="#contact" data-p="contact">Contact Us</a>
+        <a class="m" href="#contact">Request a Demo</a>
+      </nav>
+      <div class="r"><a class="b p s" href="#contact">Request a Demo</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+    </header>
+    <!-- ===== Page: Home ===== -->
+    <main id="home">
+      <!-- Home · Hero -->
+      <section class="hero">
+        <canvas id="r1" aria-hidden="true"></canvas>
+        <div class="w">
+          <span class="tag">Anmay Defence</span>
+          <div class="stage">
+            <div class="sc on">
+              <h1 class="t">Engineering the future of autonomous defence.</h1>
+            </div>
+            <div class="sc">
+              <p class="big">Developing indigenous autonomous defence technologies to address evolving security challenges.</p>
+              <p class="big">At Anmay Defence, we engineer intelligent systems that bring together advanced sensing, embedded electronics, artificial intelligence and autonomous technologies to support next-generation defence and security applications.</p>
+            </div>
+          </div>
+          <div class="row">
+            <a class="b p" href="#contact">Request a Demo</a>
+            <a class="b g" href="#contact">Contact Us</a>
+          </div>
+        </div>
+      </section>
+      <!-- Home · Nature of security threats -->
+      <section class="dp">
+        <div class="w two thr-w">
+          <div>
+            <div class="rv">
+              <h2>Nature of security threats is evolving.</h2>
+            </div>
+            <div class="grid thr">
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-drone"/></svg>
+                <h3>Low-Altitude Aerial Threats</h3>
+                <p>Threats operating close to the ground and terrain.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-radar"/></svg>
+                <h3>Small Drone Detection</h3>
+                <p>Detection limitations for small, low-signature aerial objects.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-mountain"/></svg>
+                <h3>Complex Terrain</h3>
+                <p>Restricted visibility and surveillance blind spots.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-swarm"/></svg>
+                <h3>Swarm Attacks</h3>
+                <p>Multiple coordinated aerial threats.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-nav"/></svg>
+                <h3>Autonomous Navigation</h3>
+                <p>Unmanned systems operating with reduced human intervention.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-gpsoff"/></svg>
+                <h3>GPS-Denied Operations</h3>
+                <p>Navigation challenges when satellite positioning is unavailable or disrupted.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-jam"/></svg>
+                <h3>Electronic Jamming</h3>
+                <p>Communication and navigation disruption, including anti-jamming requirements.</p>
+              </article>
+              <article class="card rv">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-arrows"/></svg>
+                <h3>Multi-Directional Threats</h3>
+                <p>Threats approaching from multiple directions simultaneously.</p>
+              </article>
+            </div>
+            <p class="cl2 rv">The future of defence requires intelligent, adaptive and integrated systems.</p>
+          </div>
+          <div class="fig rv">
+            <canvas id="r2" role="img" aria-label="Conceptual animation: a group of low-flying drones is scanned and tracked above a grid"></canvas>
+          </div>
+        </div>
+      </section>
+      <!-- Home · Meet S.T.R.I.K.E. -->
+      <section class="lt" id="strike">
+        <div class="w">
+          <div class="rv">
+            <h2>Meet S.T.R.I.K.E.</h2>
+            <p class="lead">Intelligent counter-drone technology.</p>
+            <p>STRIKE is Anmay Defence’s indigenous counter-drone platform, designed to address evolving aerial threats through intelligent detection, tracking and multi-layer defence capabilities.</p>
+          </div>
+          <div class="grid g2">
+            <article class="card dk sk rv">
+              <div class="im">
+                <img src="assets/img/gen1-card.webp" width="1000" height="625" alt="STRIKE Gen 1 sensor and weapon mount on a camouflaged vehicle" loading="lazy" decoding="async">
+              </div>
+              <div class="tx">
+                <span class="chip a">Active</span>
+                <h3>STRIKE Gen 1</h3>
+                <p>Initial counter-drone platform focused on aerial threat detection and tracking.</p>
+                <a class="b p" href="#products" data-card="gen1">Explore Gen1</a>
+              </div>
+            </article>
+            <article class="card dk sk rv">
+              <div class="im">
+                <img src="assets/img/gen2-card.webp" width="1000" height="625" alt="STRIKE Gen 2 gantry mounted on a camouflaged truck in desert terrain" loading="lazy" decoding="async">
+              </div>
+              <div class="tx">
+                <span class="chip a">Active</span>
+                <h3>STRIKE Gen 2</h3>
+                <p>Next-generation architecture focused on extended sensing capabilities and integrated, multi-layer defence.</p>
+                <a class="b p" href="#products" data-card="gen2">Explore Gen2</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Home · Our technology approach -->
+      <section class="ap" id="approach">
+        <div class="w ap-g">
+          <div class="rv">
+            <span class="tag">Our technology approach</span>
+            <h2 style="margin-top:18px">Engineered for tomorrow’s threats.</h2>
+            <p>We develop indigenous autonomous technologies by combining advanced engineering, intelligent systems and modular architectures to address evolving defence requirements.</p>
+          </div>
+          <div class="ap-l">
+            <article class="gc rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i4"/></svg>
+              <div>
+                <h3>Intelligent Systems</h3>
+                <p>Integrating AI and intelligent sensing for enhanced situational awareness.</p>
+              </div>
+            </article>
+            <article class="gc rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
+              <div>
+                <h3>Modular Architecture</h3>
+                <p>Flexible platforms designed for integration and future expansion.</p>
+              </div>
+            </article>
+            <article class="gc rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-nodes"/></svg>
+              <div>
+                <h3>Autonomous Capabilities</h3>
+                <p>Developing systems with intelligent monitoring, decision support and automation.</p>
+              </div>
+            </article>
+            <article class="gc rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i1"/></svg>
+              <div>
+                <h3>Indigenous Innovation</h3>
+                <p>Building homegrown technologies for India’s evolving defence needs.</p>
+              </div>
+            </article>
+            <article class="gc rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-scale"/></svg>
+              <div>
+                <h3>Scalable Design</h3>
+                <p>Creating adaptable technology platforms for future applications.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Home · Critical security environments -->
+      <section class="lt">
+        <div class="w">
+          <div class="rv">
+            <span class="tag">Applications</span>
+            <h2 style="margin-top:18px">Technology for critical security environments.</h2>
+            <p>Developing autonomous defence technologies designed to support security, surveillance and operational awareness across diverse and challenging environments.</p>
+          </div>
+          <div class="grid ev">
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-defence.webp" width="1000" height="416" alt="Radar and mobile air-defence vehicles at a military installation" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-shield"/></svg>
+                <h3>Defence Installations</h3>
+              </div>
+            </article>
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-border.webp" width="934" height="358" alt="Border watchtower and fencing in a mountain frontier region" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-mountain"/></svg>
+                <h3>Border &amp; Frontier Security</h3>
+              </div>
+            </article>
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-infra.webp" width="940" height="358" alt="Power plant cooling towers and chimneys at dusk" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-pylon"/></svg>
+                <h3>Critical Infrastructure</h3>
+              </div>
+            </article>
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-airport.webp" width="946" height="354" alt="Airport terminal, control tower and passenger aircraft at sunset" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-plane"/></svg>
+                <h3>Airports &amp; Aviation</h3>
+              </div>
+            </article>
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-industrial.webp" width="934" height="354" alt="Refinery and industrial complex lit at dusk" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-factory"/></svg>
+                <h3>Strategic &amp; Industrial Facilities</h3>
+              </div>
+            </article>
+            <article class="card dk ev-c rv">
+              <div class="evp">
+                <img src="assets/img/env-coast.webp" width="940" height="354" alt="Naval patrol vessel at sea near a lighthouse" loading="lazy" decoding="async">
+              </div>
+              <div class="evt">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-anchor"/></svg>
+                <h3>Coastline &amp; Sea</h3>
+              </div>
+            </article>
+          </div>
+          <p class="cl2 rv">Engineered to protect what matters.</p>
+        </div>
+      </section>
+      <!-- Home · Call to action -->
+      <section class="cta">
+        <div class="w">
+          <div class="cx rv">
+            <div class="cx-t">
+              <h2>Building the next generation of defence technologies.</h2>
+              <p>Partner with Anmay Defence to explore indigenous autonomous technologies and shape the future of defence innovation.</p>
+              <div class="row">
+                <a class="b p" href="#contact">Request a Demo</a>
+                <a class="b g" href="#contact">Contact Our Team</a>
+              </div>
+              <p class="cta-tl">Innovation. Engineering. National Security.</p>
+            </div>
+            <div class="cx-v">
+              <img src="assets/img/cta-vehicle.webp" width="1200" height="1120" alt="Camouflaged STRIKE vehicle platform parked in an open field" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Page: Products ===== -->
+    <main id="products" hidden>
+      <!-- Products · Page header -->
+      <section class="ph">
+        <canvas id="pc1" aria-hidden="true"></canvas>
+        <div class="w">
+          <span class="tag">Products</span>
+          <h1>S.T.R.I.K.E.</h1>
+          <p>Intelligent counter-drone technology.</p>
+          <div class="row">
+            <a class="b p" href="#contact">Request a Demo</a>
+            <a class="b g" href="#products" data-sc="gsn">Select generation</a>
+          </div>
+        </div>
+      </section>
+      <div class="pr-wrap">
+        <!-- Products · S.T.R.I.K.E. letter strip -->
+        <section class="pr-ban">
+          <div class="w">
+            <div class="acr rv" role="img" aria-label="S.T.R.I.K.E. stands for Smart Targeting Reconnaissance and Intelligent Kill Engagement">
+              <div class="acr-c" style="--k:0"><b aria-hidden="true">S</b><span>Smart</span></div>
+              <div class="acr-c" style="--k:1"><b aria-hidden="true">T</b><span>Targeting</span></div>
+              <div class="acr-c" style="--k:2"><b aria-hidden="true">R</b><span>Reconnaissance</span></div>
+              <div class="acr-and" aria-hidden="true">and</div>
+              <div class="acr-c" style="--k:3"><b aria-hidden="true">I</b><span>Intelligent</span></div>
+              <div class="acr-c" style="--k:4"><b aria-hidden="true">K</b><span>Kill</span></div>
+              <div class="acr-c" style="--k:5"><b aria-hidden="true">E</b><span>Engagement</span></div>
+            </div>
+          </div>
+        </section>
+        <i class="gn-sn" id="gsn"></i>
+        <!-- Products · Generation navigator (sticky) -->
+        <div class="gn-s" id="gsr">
+          <div class="w gn">
+            <span class="gn-l" id="gs-lbl">Select generation</span>
+            <div class="gs gn-t" role="tablist" aria-labelledby="gs-lbl">
+              <i class="gn-th" aria-hidden="true"></i>
+              <button class="gt-b" type="button" role="tab" id="t-base" data-g="base" aria-controls="gp-base" aria-selected="false" tabindex="0"><i class="sd x"></i><span class="tn">S.T.R.I.K.E.</span><span class="ts">Discontinued</span></button>
+              <button class="gt-b" type="button" role="tab" id="t-gen1" data-g="gen1" aria-controls="gp-gen1" aria-selected="false" tabindex="0"><i class="sd a"></i><span class="tn">Gen 1</span><span class="ts">In production</span></button>
+              <button class="gt-b" type="button" role="tab" id="t-gen2" data-g="gen2" aria-controls="gp-gen2" aria-selected="false" tabindex="0"><i class="sd a"></i><span class="tn">Gen 2</span><span class="ts">In production</span></button>
+              <button class="gt-b" type="button" role="tab" id="t-gen3" data-g="gen3" aria-controls="gp-gen3" aria-selected="false" tabindex="0"><i class="sd o"></i><span class="tn">Gen 3</span><span class="ts">In R&amp;D</span></button>
+            </div>
+          </div>
+        </div>
+        <!-- Products · Default view (nothing selected) -->
+        <section class="dp fl" id="gp-def">
+          <div class="w gdef">
+            <figure class="pimg">
+              <img src="assets/img/strike-default.webp" width="1100" height="1005" alt="Concept poster of an autonomous C-UAS tracked rover carrying a multi-weapon STRIKE mount" loading="lazy" decoding="async">
+            </figure>
+            <p>Select a generation above to see its details.</p>
+          </div>
+        </section>
+        <!-- Products · Panel: S.T.R.I.K.E. -->
+        <div class="pp" role="tabpanel" id="gp-base" aria-labelledby="t-base" hidden>
+          <section class="dp fl">
+            <div class="w pph">
+              <div>
+                <span class="chip x">Discontinued</span>
+                <h2>S.T.R.I.K.E.</h2>
+                <p class="sub">Smart Targeting Reconnaissance and Intelligent Kill Engagement</p>
+                <p class="lbl">Product overview</p>
+                <p>STRIKE is an indigenous Counter-UAS platform developed to provide integrated aerial threat detection, visual tracking, and response capabilities. Combining camera-based surveillance, intelligent processing, LoRa communication, and controlled mechanical architecture, STRIKE established the foundation for Anmay’s evolving autonomous aerial defence solutions.</p>
+              </div>
+              <figure class="pimg">
+                <img src="assets/img/strike-base.webp" width="1000" height="747" alt="Original STRIKE system mounted on a camouflaged vehicle" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </section>
+          <section class="lt">
+            <div class="w">
+              <div class="kch">
+                <h2>Key capabilities</h2>
+              </div>
+              <div class="kcs">
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-eye"/></svg>
+                  <div>
+                    <h3>Visual Detection</h3>
+                    <p>300+ m drone detection.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-thermo"/></svg>
+                  <div>
+                    <h3>Thermal Integration</h3>
+                    <p>HHTI camera integration for night vision.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-track"/></svg>
+                  <div>
+                    <h3>Automated Target Tracking</h3>
+                    <p>Motorised 360° platform rotation with speed up to 25 RPM and 70° elevation.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wave"/></svg>
+                  <div>
+                    <h3>Long-Range Communication</h3>
+                    <p>LoRa communication range of 1 km+ under suitable operating conditions.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-truck"/></svg>
+                  <div>
+                    <h3>Mounting Style</h3>
+                    <p>Designed only for vehicle-mounted deployment.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-gear"/></svg>
+                  <div>
+                    <h3>Trigger Unit</h3>
+                    <p>5 servo trigger unit.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
+                  <div>
+                    <h3>Modular Architecture</h3>
+                    <p>Designed to support modular upgrades and integration of additional system components.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-mode"/></svg>
+                  <div>
+                    <h3>Operational Mode</h3>
+                    <p>Autonomous or operator-controlled operation.</p>
+                  </div>
+                </article>
+              </div>
+              <p class="dsn"><a href="#contact">Contact us</a> for the technical product datasheet.</p>
+            </div>
+          </section>
+          <section class="gnx-s">
+            <div class="w">
+              <nav class="gnx" aria-label="Other generations">
+                <button class="gnx-b nx" type="button" data-gen="gen1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><em>Next generation</em><b>S.T.R.I.K.E. Gen 1</b></span></button>
+              </nav>
+            </div>
+          </section>
+        </div>
+        <!-- Products · Panel: Gen 1 -->
+        <div class="pp" role="tabpanel" id="gp-gen1" aria-labelledby="t-gen1" hidden>
+          <section class="dp fl">
+            <div class="w pph">
+              <div>
+                <span class="chip a">In production</span>
+                <h2>S.T.R.I.K.E. Gen 1</h2>
+                <p class="sub">1-layer defence protection system.</p>
+                <p class="lbl">Product overview</p>
+                <p>STRIKE Gen 1 represents the next generation of indigenous Counter-UAS technology, combining AI-driven situational awareness, autonomous target tracking, precision engagement, and modular mission configurations within a scalable defence platform. Built on an open and upgradeable architecture, STRIKE Gen 1 enables the seamless integration of advanced sensors, electronic warfare systems, and future mission capabilities to meet evolving operational requirements.</p>
+              </div>
+              <figure class="pimg">
+                <img src="assets/img/strike-gen1.webp" width="1000" height="1001" alt="STRIKE Gen 1 multi-weapon mount on a metal base in desert terrain" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </section>
+          <section class="lt">
+            <div class="w">
+              <div class="kch">
+                <h2><span class="ac">Gen 1</span> key capabilities</h2>
+              </div>
+              <div class="kcs">
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-eye"/></svg>
+                  <div>
+                    <h3>Visual Detection</h3>
+                    <p>700+ m drone detection.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-drone"/></svg>
+                  <div>
+                    <h3>Aerial Threat Detection</h3>
+                    <p>Detects fixed-wing, quadcopter and VTOL drone categories.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-rotate"/></svg>
+                  <div>
+                    <h3>High-Speed Rotation</h3>
+                    <p>Motorised 360° platform rotation with speed up to 25 RPM and 70° elevation.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wave"/></svg>
+                  <div>
+                    <h3>Long-Range Communication</h3>
+                    <p>Wireless communication range of 2 km+ under suitable operating conditions.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-truck"/></svg>
+                  <div>
+                    <h3>Vehicle-Mountable Option</h3>
+                    <p>Designed for static and vehicle-mounted deployment.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-gear"/></svg>
+                  <div>
+                    <h3>Independent Trigger Unit</h3>
+                    <p>5 independent servo or 2 power trigger units.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
+                  <div>
+                    <h3>Modular Architecture</h3>
+                    <p>Designed to support modular upgrades and integration of additional system components.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-mode"/></svg>
+                  <div>
+                    <h3>Operational Mode</h3>
+                    <p>Full autonomous or operator-controlled operation.</p>
+                  </div>
+                </article>
+              </div>
+              <p class="dsn"><a href="#contact" data-pick="gen1">Contact us</a> for the technical product datasheet.</p>
+            </div>
+          </section>
+          <section class="pks">
+            <div class="w">
+              <h2><span class="ac">Gen 1</span> mission packages</h2>
+              <p>Modular capability upgrades that can be integrated with STRIKE Gen 1 to enhance mission effectiveness and operational flexibility.</p>
+              <p class="sel">Select a mission package to learn more.</p>
+              <div class="pkt" role="tablist" aria-label="Gen 1 mission packages">
+                <button class="pkb" type="button" role="tab" id="pt-gen1-fiber" aria-controls="pp-gen1-fiber" aria-selected="true" tabindex="0">Optical Fiber</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen1-rf" aria-controls="pp-gen1-rf" aria-selected="false" tabindex="-1">RF Early Warning</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen1-ew" aria-controls="pp-gen1-ew" aria-selected="false" tabindex="-1">Electronic Warfare</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen1-solar" aria-controls="pp-gen1-solar" aria-selected="false" tabindex="-1">Solar Power</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen1-weapon" aria-controls="pp-gen1-weapon" aria-selected="false" tabindex="-1">Multi-Weapon</button>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen1-fiber" aria-labelledby="pt-gen1-fiber">
+                <div>
+                  <h3>Optical Fiber Package</h3>
+                  <h4>Overview</h4>
+                  <p>Provides secure optical fiber-based command, control, and live video transmission over distances exceeding 5 km, ensuring uninterrupted operation in electronically contested environments where wireless communication may be jammed.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-fiber"/></svg><span>5 km+ Secure Fiber Link</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-shield"/></svg><span>Jammer Resistant Comms</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-video"/></svg><span>Live High-Def Video</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-bolt"/></svg><span>Ultra-Low Latency</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-lock"/></svg><span>Secure Encrypted Communication</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-fiber.webp" width="896" height="951" alt="Operator with a tablet beside a STRIKE vehicle with an optical fiber cable" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen1-rf" aria-labelledby="pt-gen1-rf" hidden>
+                <div>
+                  <h3>RF Early Warning Package</h3>
+                  <h4>Overview</h4>
+                  <p>The RF Early Warning Package detects drone communication signals from distances exceeding 2 km. Upon detecting an RF signature, the AI vision system automatically activates, enabling faster target acquisition while significantly reducing overall power consumption.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wave"/></svg><span>2 km+ RF Detection Range</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-power"/></svg><span>Automatic AI Activation</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-bell"/></svg><span>Early Threat Warning</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-battery"/></svg><span>Lower Power Consumption</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-timer"/></svg><span>Extended Mission Endurance</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-rf.webp" width="1000" height="892" alt="STRIKE vehicle with RF early-warning antennas mounted on top" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen1-ew" aria-labelledby="pt-gen1-ew" hidden>
+                <div>
+                  <h3>Electronic Warfare Package</h3>
+                  <h4>Overview</h4>
+                  <p>Enhances STRIKE with integrated RF jamming capability to disrupt hostile drone communication and navigation links, providing a critical additional non-kinetic layer of protection for the defended airspace.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-jam"/></svg><span>Multi-Band Signal Jamming</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-sliders"/></svg><span>Configurable Frequencies</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-shield"/></svg><span>Layer-2 Non-Kinetic Protection</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg><span>Modular Integration Design</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-ew.webp" width="1100" height="825" alt="Side view of a STRIKE vehicle with an electronic warfare payload" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen1-solar" aria-labelledby="pt-gen1-solar" hidden>
+                <div>
+                  <h3>Solar Power Package</h3>
+                  <h4>Overview</h4>
+                  <p>Integrates solar charging and intelligent battery management, enabling continuous, sustained operation in remote forward areas without access to conventional power infrastructure or generators.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i8"/></svg><span>24×7 Continuous Operation</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-solar"/></svg><span>High-Efficiency Solar Charging</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-battery"/></svg><span>Intelligent Battery Management</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg><span>Ideal for Remote Deployment</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-solar.webp" width="1100" height="841" alt="STRIKE vehicle with solar panels mounted on the cargo bed" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen1-weapon" aria-labelledby="pt-gen1-weapon" hidden>
+                <div>
+                  <h3>Multi-Weapon Package</h3>
+                  <h4>Overview</h4>
+                  <p>Supports multiple weapon configurations through a modular mounting architecture with independent trigger control. This flexibility allows for rapid adaptation to mission-specific requirements, ranging from kinetic engagement to less-lethal countermeasures.</p>
+                  <p>Compatible with multiple weapon platforms, including INSAS, PKT, LMG, MMG, and other compatible assault weapon systems.</p>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-weapon.webp" width="1000" height="674" alt="Modular weapon mount holding several rifles on a rotating base" loading="lazy" decoding="async">
+                </figure>
+              </div>
+            </div>
+          </section>
+          <section class="gnx-s">
+            <div class="w">
+              <nav class="gnx" aria-label="Other generations">
+                <button class="gnx-b pv" type="button" data-gen="base"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><em>Previous generation</em><b>S.T.R.I.K.E.</b></span></button>
+                <button class="gnx-b nx" type="button" data-gen="gen2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><em>Next generation</em><b>S.T.R.I.K.E. Gen 2</b></span></button>
+              </nav>
+            </div>
+          </section>
+        </div>
+        <!-- Products · Panel: Gen 2 -->
+        <div class="pp" role="tabpanel" id="gp-gen2" aria-labelledby="t-gen2" hidden>
+          <section class="dp fl">
+            <div class="w pph">
+              <div>
+                <span class="chip a">In production</span>
+                <h2>S.T.R.I.K.E. Gen 2</h2>
+                <p class="sub">2-layer defence protection system.</p>
+                <p class="lbl">Product overview</p>
+                <p>STRIKE Gen 2 builds upon the proven STRIKE Gen 1 platform with next-generation sensing, Edge AI computing, and layered defence capabilities. Integrating Day &amp; Night vision, LiDAR-assisted target identification, electronic warfare, and extended-range operations, it delivers enhanced situational awareness, faster target acquisition, and greater mission effectiveness. Its modular and scalable architecture supports seamless integration of future sensors, mission systems, and Counter-UAS technologies.</p>
+              </div>
+              <figure class="pimg">
+                <img src="assets/img/strike-gen2.webp" width="1000" height="1000" alt="STRIKE Gen 2 static installation with sensor gantry" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </section>
+          <section class="lt">
+            <div class="w">
+              <div class="kch">
+                <h2><span class="ac">Gen 2</span> key capabilities</h2>
+                <p>Includes all standard Gen 1 features, plus</p>
+              </div>
+              <div class="kcs">
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-sun"/></svg>
+                  <div>
+                    <h3>Day &amp; Night Long-Range Surveillance</h3>
+                    <p>Thermal imaging with 30× optical zoom for enhanced long-range detection of 1.5 km.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg>
+                  <div>
+                    <h3>Two-Layer Defence Architecture</h3>
+                    <p>RF jammer integrated soft-kill and hard-kill (weapon-based) protection.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-rotate"/></svg>
+                  <div>
+                    <h3>Panoramic Rotation</h3>
+                    <p>Motorised 360° platform rotation with speed up to 40 RPM and 75° elevation.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wave"/></svg>
+                  <div>
+                    <h3>Long-Range Communication</h3>
+                    <p>Wireless communication range of 5 km+ and optical fiber range of 10 km+.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-cloud"/></svg>
+                  <div>
+                    <h3>Remote System Updates</h3>
+                    <p>Designed for remote software and system updates.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-gear"/></svg>
+                  <div>
+                    <h3>Independent Trigger Unit</h3>
+                    <p>5 independent servo and 4 power trigger units.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-id"/></svg>
+                  <div>
+                    <h3>Friend-or-Foe Identification</h3>
+                    <p>Distinguishes authorised friendly assets from unidentified aerial threats.</p>
+                  </div>
+                </article>
+                <article class="card kcc">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-timer"/></svg>
+                  <div>
+                    <h3>Rapid Deployment Time</h3>
+                    <p>Under 15 min on a static mount and under 25 min on a vehicle mount.</p>
+                  </div>
+                </article>
+              </div>
+              <p class="dsn"><a href="#contact" data-pick="gen2">Contact us</a> for the technical product datasheet.</p>
+            </div>
+          </section>
+          <section class="pks">
+            <div class="w">
+              <h2><span class="ac">Gen 2</span> mission packages</h2>
+              <p>Modular capability upgrades that can be integrated with STRIKE Gen 2 to enhance mission effectiveness and operational flexibility.</p>
+              <p class="sel">Select a mission package to learn more.</p>
+              <div class="pkt" role="tablist" aria-label="Gen 2 mission packages">
+                <button class="pkb" type="button" role="tab" id="pt-gen2-solar" aria-controls="pp-gen2-solar" aria-selected="true" tabindex="0">Solar Power</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen2-radar" aria-controls="pp-gen2-radar" aria-selected="false" tabindex="-1">Radar Surveillance</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen2-gps" aria-controls="pp-gen2-gps" aria-selected="false" tabindex="-1">GPS Spoofing</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen2-weapon" aria-controls="pp-gen2-weapon" aria-selected="false" tabindex="-1">Multi-Weapon</button>
+                <button class="pkb" type="button" role="tab" id="pt-gen2-emp" aria-controls="pp-gen2-emp" aria-selected="false" tabindex="-1">EMP</button>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen2-solar" aria-labelledby="pt-gen2-solar">
+                <div>
+                  <h3>Solar Power Package (Gen 2)</h3>
+                  <h4>Overview</h4>
+                  <p>Integrates solar charging and intelligent battery management, enabling continuous, sustained operation in remote forward areas without access to conventional power infrastructure or generators.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i8"/></svg><span>24×7 Continuous Operation</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-solar"/></svg><span>High-Efficiency Solar Charging</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-battery"/></svg><span>Intelligent Battery Management</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg><span>Ideal for Remote Deployment</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-solar.webp" width="1100" height="841" alt="STRIKE vehicle with solar panels mounted on the cargo bed" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen2-radar" aria-labelledby="pt-gen2-radar" hidden>
+                <div>
+                  <h3>Radar Package</h3>
+                  <h4>Overview</h4>
+                  <p>The Radar Package integrates a long-range radar system that continuously scans the surrounding airspace, providing early target detection and automatic cueing of the electro-optical tracking system. This enhances performance in complex environments.</p>
+                  <h4>Features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-radar"/></svg><span>Long-Range Radar Detection</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-refresh"/></svg><span>Continuous Airspace Monitoring</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-track"/></svg><span>Automatic AI Cueing</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-rain"/></svg><span>All-Weather Detection</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-eye"/></svg><span>Enhanced Situational Awareness</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-radar.webp" width="1100" height="692" alt="STRIKE vehicle near a border fence and watchtower in desert terrain" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen2-gps" aria-labelledby="pt-gen2-gps" hidden>
+                <div>
+                  <h3>GPS Spoofing Package</h3>
+                  <h4>Overview</h4>
+                  <p>The GPS Spoofing Package integrates advanced GNSS countermeasure capabilities to enhance the platform’s layered Counter-UAS defence architecture against navigation-dependent aerial threats.</p>
+                  <h4>Key features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg><span>GNSS Countermeasure Integration</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-plug"/></svg><span>Modular Plug-and-Play Architecture</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-speed"/></svg><span>Rapid Deployment &amp; Mission Configuration</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg><span>Compatible with Layered Counter-UAS Operations</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-radar.webp" width="1100" height="692" alt="STRIKE vehicle near a border fence and watchtower in desert terrain" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen2-weapon" aria-labelledby="pt-gen2-weapon" hidden>
+                <div>
+                  <h3>Multi-Weapon Package</h3>
+                  <h4>Overview</h4>
+                  <p>Supports multiple weapon configurations through a modular mounting architecture with independent trigger control. This flexibility allows for rapid adaptation to mission-specific requirements, ranging from kinetic engagement to less-lethal countermeasures.</p>
+                  <p>Compatible with multiple weapon platforms, including INSAS, AK-203, LMG, MMG, and other compatible assault weapon systems.</p>
+                </div>
+                <figure class="pimg">
+                  <img src="assets/img/pk-weapon.webp" width="1000" height="674" alt="Modular weapon mount holding several rifles on a rotating base" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <div class="pkp" role="tabpanel" id="pp-gen2-emp" aria-labelledby="pt-gen2-emp" hidden>
+                <div>
+                  <span class="chip o">Coming soon</span>
+                  <h3>EMP Package</h3>
+                  <h4>Overview</h4>
+                  <p>Enables integration of future high-energy electromagnetic payloads, enhancing STRIKE with next-generation non-kinetic Counter-UAS capabilities through a modular and upgradeable architecture.</p>
+                  <h4>Key features</h4>
+                  <ul class="fx">
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-bolt"/></svg><span>Future-Ready EMP Integration</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg><span>Modular Mission Payload Interface</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-shield"/></svg><span>Advanced Non-Kinetic Defence</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-power"/></svg><span>Scalable Power &amp; Control Architecture</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i4"/></svg><span>Open System Design</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-sliders"/></svg><span>Rapid Mission Configuration</span></li>
+                    <li><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-upgrade"/></svg><span>Upgradeable Capability Framework</span></li>
+                  </ul>
+                </div>
+                <figure class="pimg">
+                  <svg class="art" viewBox="0 0 320 200" fill="none" stroke="#06B6D4" stroke-width="1.6" stroke-linecap="round" role="img" aria-label="Concept outline of the EMP package"><use href="#u"/><g stroke-dasharray="4 5" opacity=".8"><circle cx="160" cy="150" r="140"/><rect x="104" y="64" width="112" height="64" rx="14"/><path d="M62 150h40M218 150h40"/></g><circle cx="160" cy="150" r="172" stroke-dasharray="2 9" opacity=".45"/></svg>
+                </figure>
+              </div>
+            </div>
+          </section>
+          <section class="gnx-s">
+            <div class="w">
+              <nav class="gnx" aria-label="Other generations">
+                <button class="gnx-b pv" type="button" data-gen="gen1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><em>Previous generation</em><b>S.T.R.I.K.E. Gen 1</b></span></button>
+                <button class="gnx-b nx" type="button" data-gen="gen3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><em>Next generation</em><b>S.T.R.I.K.E. Gen 3</b></span></button>
+              </nav>
+            </div>
+          </section>
+        </div>
+        <!-- Products · Panel: Gen 3 -->
+        <div class="pp" role="tabpanel" id="gp-gen3" aria-labelledby="t-gen3" hidden>
+          <section class="dp fl">
+            <div class="w pph">
+              <div>
+                <span class="chip o">In R&amp;D stage</span>
+                <h2>S.T.R.I.K.E. Gen 3</h2>
+                <p class="sub">2-layer detection and 2-layer protection system.</p>
+                <p class="lbl">Product overview</p>
+                <p>STRIKE Gen 3 introduces a completely new architecture with advanced precision-engineered mechanical design and an integrated 2-layer detection and 2-layer protection system. Combining long-range RF detection, camera-based surveillance, RF jamming, and hard-kill interception, it delivers enhanced threat awareness and layered defence capabilities. Integrated drone-based aerial surveillance and swarm threat-management capabilities further strengthen operational coverage, adaptability, and mission effectiveness.</p>
+                <p class="xl">Expected launch: <b>Q4 2028</b></p>
+              </div>
+              <figure class="pimg">
+                <img src="assets/img/strike-gen3.webp" width="1100" height="660" alt="Illustration of engineers building STRIKE Gen 3 electronics in an R&amp;D workshop" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </section>
+          <section class="gnx-s">
+            <div class="w">
+              <nav class="gnx" aria-label="Other generations">
+                <button class="gnx-b pv" type="button" data-gen="gen2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><em>Previous generation</em><b>S.T.R.I.K.E. Gen 2</b></span></button>
+              </nav>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- Products · Call to action -->
+      <section class="cta">
+        <div class="w">
+          <div class="cx rv">
+            <div class="cx-t">
+              <h2>Building the next generation of defence technologies.</h2>
+              <p>Partner with Anmay Defence to explore indigenous autonomous technologies and shape the future of defence innovation.</p>
+              <div class="row">
+                <a class="b p" href="#contact">Request a Demo</a>
+                <a class="b g" href="#contact">Contact Our Team</a>
+              </div>
+              <p class="cta-tl">Innovation. Engineering. National Security.</p>
+            </div>
+            <div class="cx-v">
+              <img src="assets/img/cta-vehicle.webp" width="1200" height="1120" alt="Camouflaged STRIKE vehicle platform parked in an open field" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Page: About ===== -->
+    <main id="about" hidden>
+      <!-- About · Page header -->
+      <section class="ph">
+        <canvas id="pc2" aria-hidden="true"></canvas>
+        <div class="w">
+          <span class="tag">About Anmay Defence</span>
+          <h1>Engineering indigenous autonomous defence technologies.</h1>
+          <p>Anmay Defence is the defence technology brand of <b>Anmay Autonomous Systems Private Limited</b>, an Indian technology company focused on developing indigenous autonomous systems, advanced defence technologies and intelligent engineering solutions.</p>
+        </div>
+      </section>
+      <!-- About · Company introduction -->
+      <section class="dp">
+        <div class="w two">
+          <div class="rv">
+            <p style="margin-top:0">Established with a vision to contribute to India’s growing defence and aerospace technology ecosystem, the company focuses on designing and developing innovative, modular and scalable technology platforms to address evolving security and operational challenges.</p>
+            <p class="lbl">Our development focus spans multiple domains, including:</p>
+            <ul class="dl">
+              <li><b>Counter-Drone Systems</b> – Technologies for aerial threat detection, tracking and defence.</li>
+              <li><b>Autonomous Systems</b> – Intelligent and automated platforms for defence applications.</li>
+              <li><b>Swarm Technologies</b> – Development of coordinated unmanned systems.</li>
+              <li><b>Advanced Surveillance</b> – Integrated sensing, monitoring and situational awareness solutions.</li>
+              <li><b>Multi-Domain Technologies</b> – Exploring autonomous applications across air, land and maritime environments.</li>
+            </ul>
+          </div>
+          <div class="fig rv">
+            <img src="assets/img/about-aerial.webp" width="1400" height="973" alt="Aerial view of the STRIKE vehicle platform in an open field" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+      <!-- About · Who we are -->
+      <section class="lt">
+        <div class="w two rev">
+          <div class="fig rv">
+            <img src="assets/img/about-who.webp" width="1400" height="781" alt="STRIKE vehicle platform parked in front of an engineering workshop" loading="lazy" decoding="async">
+          </div>
+          <div class="rv">
+            <h2>Who we are</h2>
+            <p class="lead">Anmay Defence brings together engineering, technology and innovation to develop next-generation autonomous defence solutions.</p>
+            <p>We focus on transforming emerging technologies into practical, integrated systems through research, product development, hardware and software engineering, and system-level integration.</p>
+            <p class="lbl">Our approach is built around three key principles:</p>
+            <div class="pri">
+              <article class="card">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-gear"/></svg>
+                <div>
+                  <h3>Engineering Excellence</h3>
+                  <p>Developing technology through disciplined design, integration and testing.</p>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-cube"/></svg>
+                <div>
+                  <h3>Indigenous Development</h3>
+                  <p>Building homegrown capabilities and reducing dependence on imported technology.</p>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-rocket"/></svg>
+                <div>
+                  <h3>Future-Ready Innovation</h3>
+                  <p>Creating modular and scalable platforms that can evolve with changing operational requirements.</p>
+                </div>
+              </article>
+            </div>
+            <p>We are driven by a long-term commitment to contribute to India’s autonomous systems and defence technology ecosystem.</p>
+          </div>
+        </div>
+      </section>
+      <!-- About · Mission and vision -->
+      <section>
+        <div class="w">
+          <div class="rv">
+            <h2>Mission &amp; vision</h2>
+          </div>
+          <div class="grid mvg">
+            <article class="card mvc rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-target"/></svg><span class="tag">Our mission</span><h3>Engineer. Innovate. Empower.</h3><p>To design and develop indigenous autonomous systems and advanced defence technologies through innovation, engineering excellence and continuous research, contributing to India’s technological self-reliance.</p></article>
+            <article class="card mvc rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-eye"/></svg><span class="tag">Our vision</span><h3>Shaping the future of autonomous defence.</h3><p>To become a recognised Indian developer of advanced autonomous technologies, creating scalable and future-ready solutions across defence, aerospace and multi-domain applications.</p></article>
+          </div>
+        </div>
+      </section>
+      <!-- About · What we develop -->
+      <section class="lt">
+        <div class="w">
+          <div class="rv">
+            <h2>Building autonomous technologies beyond boundaries.</h2>
+            <p>At Anmay Defence, we develop indigenous autonomous systems and advanced technology platforms designed for evolving defence, aerospace and multi-domain applications.</p>
+            <p class="lbl">Our technology domains</p>
+          </div>
+          <div class="grid dom">
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-radar"/></svg>
+              <h3>Counter-Drone Systems</h3>
+              <p>Aerial threat detection, tracking and defence technologies.</p>
+            </article>
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-drone"/></svg>
+              <h3>Autonomous Aerial Systems</h3>
+              <p>Intelligent unmanned platforms and autonomous capabilities.</p>
+            </article>
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-swarm"/></svg>
+              <h3>Swarm Technologies</h3>
+              <p>Coordinated and networked autonomous systems.</p>
+            </article>
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-rover"/></svg>
+              <h3>Autonomous Ground Systems</h3>
+              <p>Robotic platforms for future land-based applications.</p>
+            </article>
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-eye"/></svg>
+              <h3>Intelligent Surveillance Systems</h3>
+              <p>Integrated sensing, monitoring and situational awareness.</p>
+            </article>
+            <article class="card rv">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-anchor"/></svg>
+              <h3>Maritime Autonomous Systems</h3>
+              <p>Exploring autonomous technologies for maritime environments.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- About · Call to action -->
+      <section class="cta">
+        <div class="w">
+          <div class="cx rv">
+            <div class="cx-t">
+              <h2>Building the next generation of defence technologies.</h2>
+              <p>Partner with Anmay Defence to explore indigenous autonomous technologies and shape the future of defence innovation.</p>
+              <div class="row">
+                <a class="b p" href="#contact">Request a Demo</a>
+                <a class="b g" href="#contact">Contact Our Team</a>
+              </div>
+              <p class="cta-tl">Innovation. Engineering. National Security.</p>
+            </div>
+            <div class="cx-v">
+              <img src="assets/img/cta-vehicle.webp" width="1200" height="1120" alt="Camouflaged STRIKE vehicle platform parked in an open field" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Page: Contact ===== -->
+    <main id="contact" hidden>
+      <!-- Contact · Page header -->
+      <section class="ph">
+        <canvas id="pc3" aria-hidden="true"></canvas>
+        <div class="w">
+          <h1>Let’s talk about securing your airspace</h1>
+          <p>Want to learn more about STRIKE, see a demo or discuss a collaboration? Share a few details and the Anmay Defence team will get back to you.</p>
+        </div>
+      </section>
+      <!-- Contact · Contact form and details -->
+      <section class="dp">
+        <div class="w ct">
+          <form class="fm rv" aria-label="Contact form">
+            <h3>Send us a message</h3>
+            <div class="fl h">
+              <label for="f1">Name</label>
+              <div class="ip"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><use href="#i9"/></svg><input id="f1" placeholder="Your full name" required autocomplete="name"></div>
+            </div>
+            <div class="fl h">
+              <label for="f2">Email</label>
+              <div class="ip"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><use href="#i6"/></svg><input id="f2" type="email" placeholder="you@organisation.com" required autocomplete="email"></div>
+            </div>
+            <div class="fl h">
+              <label for="f3">Organisation</label>
+              <div class="ip"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><use href="#i10"/></svg><input id="f3" placeholder="Company or department" autocomplete="organization"></div>
+            </div>
+            <div class="fl h">
+              <label for="f4">Phone</label>
+              <div class="ip"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><use href="#i7"/></svg><input id="f4" type="tel" placeholder="+91 00000 00000" autocomplete="tel"></div>
+            </div>
+            <div class="fl">
+              <span class="lb">Interested in</span>
+              <div class="opts seg" role="radiogroup" aria-label="Product of interest">
+                <i class="thumb"></i>
+                <label><input type="radio" name="gen" value="gen1"><span>STRIKE Gen1</span></label>
+                <label><input type="radio" name="gen" value="gen2"><span>STRIKE Gen2</span></label>
+                <label><input type="radio" name="gen" value="both" checked><span>Both</span></label>
+              </div>
+            </div>
+            <div class="fl">
+              <label for="f5">Message</label>
+              <div class="ip ta"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><use href="#i11"/></svg><textarea id="f5" rows="5" maxlength="500" placeholder="Tell us about your site, your requirement or your questions" required></textarea><em class="cc">0 / 500</em></div>
+            </div>
+            <label class="cb"><input type="checkbox" required><span>I agree to be contacted by Anmay Defence about my enquiry.</span></label>
+            <button class="b p big" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="ok-p" role="status">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M16 29l8 8 16-17"/></svg>
+              <h3>Message sent</h3>
+              <p>Thank you for contacting Anmay Defence. Our team will reply as soon as possible.</p>
+              <button class="b g s again" type="button">Send another message</button>
+            </div>
+          </form>
+          <div class="grid inf">
+            <article class="card">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg>
+              <div>
+                <h3>Address</h3>
+                <p>Anmay Autonomous Systems Private Limited, India</p>
+              </div>
+            </article>
+            <article class="card">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i6"/></svg>
+              <div>
+                <h3>Email</h3>
+                <p>info@anmaydefence.com</p>
+              </div>
+            </article>
+            <article class="card">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i7"/></svg>
+              <div>
+                <h3>Phone</h3>
+                <p>+91 00000 00000</p>
+              </div>
+            </article>
+            <article class="card">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i8"/></svg>
+              <div>
+                <h3>Hours</h3>
+                <p>Monday – Friday, 9:00 AM – 6:00 PM IST</p>
+              </div>
+            </article>
+            <div class="fig rv"><svg viewBox="0 0 320 256" fill="none" stroke="#06B6D4" role="img" aria-label="Map placeholder"><defs><pattern id="gp" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" opacity=".2"/></pattern></defs><rect width="320" height="256" fill="url(#gp)" stroke="none"/><path d="M0 200C70 180 120 130 180 135S280 80 320 50M70 256C100 190 140 150 160 100" stroke-width="2" opacity=".35"/><circle class="pn" cx="168" cy="128" r="8" stroke-width="1.5"/><circle class="pn" cx="168" cy="128" r="8" stroke-width="1.5" style="animation-delay:1.3s"/><circle cx="168" cy="128" r="6" fill="#06B6D4" stroke="none"/></svg><small>Our location</small></div>
+          </div>
+        </div>
+      </section>
+      <!-- Contact · FAQ -->
+      <section class="lt fqs">
+        <div class="w fqw">
+          <div class="rv">
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="fq rv">
+            <div class="fi open">
+              <button class="fqb" type="button" id="fq1" aria-expanded="true" aria-controls="fa1"><span class="fn">01</span><span class="fqt">What is STRIKE?</span><i class="fpm" aria-hidden="true"></i></button>
+              <div class="fa" id="fa1" role="region" aria-labelledby="fq1">
+                <div>
+                  <p>STRIKE stands for Smart Targeting Reconnaissance and Intelligent Kill Engagement. It is our indigenous counter-drone platform, designed to address evolving aerial threats through intelligent detection, tracking and multi-layer defence capabilities.</p>
+                </div>
+              </div>
+            </div>
+            <div class="fi">
+              <button class="fqb" type="button" id="fq2" aria-expanded="false" aria-controls="fa2"><span class="fn">02</span><span class="fqt">What is the difference between STRIKE Gen1, Gen2 and Gen3?</span><i class="fpm" aria-hidden="true"></i></button>
+              <div class="fa" id="fa2" role="region" aria-labelledby="fq2">
+                <div>
+                  <p>STRIKE Gen 1 is a 1-layer defence protection system. STRIKE Gen 2 builds on it with next-generation sensing, Edge AI computing and a 2-layer defence architecture. Both are in production. STRIKE Gen 3 introduces a completely new architecture and is in the R&amp;D stage.</p>
+                </div>
+              </div>
+            </div>
+            <div class="fi">
+              <button class="fqb" type="button" id="fq3" aria-expanded="false" aria-controls="fa3"><span class="fn">03</span><span class="fqt">Can I request a demo?</span><i class="fpm" aria-hidden="true"></i></button>
+              <div class="fa" id="fa3" role="region" aria-labelledby="fq3">
+                <div>
+                  <p>Yes. Choose the STRIKE generation you are interested in, add a few details about your site or requirement, and our team will get in touch to discuss the next steps.</p>
+                </div>
+              </div>
+            </div>
+            <div class="fi">
+              <button class="fqb" type="button" id="fq4" aria-expanded="false" aria-controls="fa4"><span class="fn">04</span><span class="fqt">Who is Anmay Defence?</span><i class="fpm" aria-hidden="true"></i></button>
+              <div class="fa" id="fa4" role="region" aria-labelledby="fq4">
+                <div>
+                  <p>Anmay Defence is the defence technology brand of Anmay Autonomous Systems Private Limited, an Indian technology company focused on developing indigenous autonomous systems, advanced defence technologies and intelligent engineering solutions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Footer ===== -->
+    <footer>
+      <div class="w">
+        <div class="ft">
+          <div class="fb rv">
+            <a class="logo" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/></svg>ANMAY DEFENCE</a>
+            <p>Indigenous Autonomous Defence Technologies.</p>
+            <a class="b p s" href="#contact">Request a Demo</a>
+          </div>
+          <nav class="fk rv" style="--i:1" aria-label="Quick links">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+          </nav>
+          <div class="fk rv" style="--i:2">
+            <h4>Contact</h4>
+            <a class="ci" href="mailto:info@anmaydefence.com"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i6"/></svg><span>info@anmaydefence.com</span></a>
+            <span class="ci"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg><span>India</span></span>
+          </div>
+          <div class="fk rv" style="--i:3">
+            <h4>Follow Us</h4>
+            <div class="so">
+              <a class="so-a" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="Anmay Defence on LinkedIn"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-linkedin"/></svg></a>
+              <a class="so-a" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="Anmay Defence on YouTube"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-youtube"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="leg">
+          <div class="lg">
+            <span>An initiative of Anmay Autonomous Systems Private Limited.</span>
+            <span>© 2026 Anmay Autonomous Systems Private Limited. All Rights Reserved.</span>
+          </div>
+          <button class="top" type="button">Back to top<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></button>
+        </div>
+      </div>
+    </footer>
+    <noscript>
+      <style>.js .rv{opacity:1}</style>
+    </noscript>
+  </body>
+</html>
