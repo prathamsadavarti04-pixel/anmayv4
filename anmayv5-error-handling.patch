@@ -1,0 +1,529 @@
+diff --git a/404.html b/404.html
+new file mode 100644
+index 0000000..3404358
+--- /dev/null
++++ b/404.html
+@@ -0,0 +1,83 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Page not found | Anmay Defence</title>
++  <meta name="robots" content="noindex">
++  <meta name="theme-color" content="#0B1220">
++  <!--
++    404 PAGE. Hosts such as GitHub Pages, Netlify, Cloudflare Pages and Vercel show this file when an address does not exist.
++    It needs no outside files, so it works at any address depth (for example /a/b/c).
++    ONE THING TO CHECK: SITE_ROOT in the script at the bottom. Keep "/" when the site is at the top of its domain, or use
++    "/folder-name/" when it lives in a sub-folder (for example https://name.github.io/folder-name/).
++  -->
++  <style>
++    :root { color-scheme: dark; }
++    * { box-sizing: border-box; }
++    html, body { margin: 0; }
++    body {
++      display: grid; place-items: center; min-height: 100vh; padding: 32px 20px;
++      background: radial-gradient(ellipse 60% 50% at 80% 18%, rgba(6, 182, 212, .16), transparent 70%), #0B1220;
++      color: #D3DCE8; font: 400 17px/1.7 'IBM Plex Sans', system-ui, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased;
++    }
++    main { position: relative; width: min(100%, 620px); }
++    .ring { position: absolute; right: -40px; top: -110px; width: 280px; height: 280px; opacity: .5; pointer-events: none; }
++    .ring .sweep { transform-origin: 100px 100px; animation: spin 6s linear infinite; }
++    @keyframes spin { to { transform: rotate(360deg); } }
++    .tag {
++      display: inline-block; padding: 8px 18px; border: 1px solid rgba(6, 182, 212, .5); border-radius: 999px;
++      background: rgba(6, 182, 212, .08); color: #06B6D4; font: 700 13px/1 'IBM Plex Sans', system-ui, sans-serif;
++      letter-spacing: .14em; text-transform: uppercase;
++    }
++    h1 {
++      margin: 22px 0 0; color: #fff; text-transform: uppercase; font-weight: 800; font-size: clamp(42px, 9vw, 84px); line-height: .95;
++      font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
++    }
++    p { margin: 18px 0 0; max-width: 52ch; }
++    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
++    .links a {
++      display: inline-flex; align-items: center; padding: 14px 24px; border: 1.5px solid rgba(226, 232, 240, .45); border-radius: 999px;
++      color: #E2E8F0; font: 700 15px/1 'IBM Plex Sans', system-ui, sans-serif; text-decoration: none;
++    }
++    .links a.go { border-color: transparent; background: #06B6D4; color: #04222B; }
++    .links a:hover { filter: brightness(1.12); }
++    .links a:focus-visible { outline: 3px solid #67E8F9; outline-offset: 3px; }
++    .brand { margin-top: 44px; color: #7C8AA0; font: 700 13px/1 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
++    @media (prefers-reduced-motion: reduce) { .ring .sweep { animation: none; } }
++  </style>
++</head>
++<body>
++  <main>
++    <svg class="ring" viewBox="0 0 200 200" fill="none" stroke="#06B6D4" stroke-width="1.2" aria-hidden="true">
++      <circle cx="100" cy="100" r="92" opacity=".5"/><circle cx="100" cy="100" r="62" opacity=".4"/><circle cx="100" cy="100" r="32" opacity=".5"/>
++      <path d="M100 8v184M8 100h184" opacity=".25"/>
++      <path class="sweep" d="M100 100L100 8A92 92 0 0 1 165 35Z" fill="rgba(6,182,212,.22)" stroke="none"/>
++    </svg>
++    <span class="tag">Error 404</span>
++    <h1>We could not find that page.</h1>
++    <p>The link may be old, or it may have a typing mistake. Please go back to the home page, or choose one of the pages below.</p>
++    <nav class="links" aria-label="Pages">
++      <a class="go" href="/" data-to="">Back to home</a>
++      <a href="/#products" data-to="products">Products</a>
++      <a href="/#about" data-to="about">About Us</a>
++      <a href="/#contact" data-to="contact">Contact Us</a>
++    </nav>
++    <div class="brand">Anmay Defence</div>
++  </main>
++  <script>
++    // SITE_ROOT: "/" if the site is at the top of its domain, "/folder-name/" if it lives in a sub-folder.
++    var SITE_ROOT = '/';
++    (function () {
++      var links = document.querySelectorAll('a[data-to]');
++      for (var i = 0; i < links.length; i++) links[i].href = SITE_ROOT + (links[i].getAttribute('data-to') ? '#' + links[i].getAttribute('data-to') : '');
++      // use the site fonts when they can be reached (optional: without them the page uses system fonts)
++      var style = document.createElement('style');
++      style.textContent =
++        "@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(" + SITE_ROOT + "assets/fonts/barlow-condensed-800.woff2) format('woff2')}" +
++        "@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(" + SITE_ROOT + "assets/fonts/ibm-plex-sans-400.woff2) format('woff2')}";
++      document.head.appendChild(style);
++    })();
++  </script>
++</body>
++</html>
+diff --git a/assets/css/styles.css b/assets/css/styles.css
+index 0062a20..60b2192 100644
+--- a/assets/css/styles.css
++++ b/assets/css/styles.css
+@@ -2273,6 +2273,18 @@ button.b {
+   font: 600 14px/1.5 var(--bd);
+ }
+ 
++/* when sending fails: the other ways to reach us */
++.fm-alt {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px;
++  margin-top: -4px;
++}
++
++.fm-alt[hidden] {
++  display: none;
++}
++
+ /* form checks: red star, hint line, and a message under each field */
+ .rq {
+   color: #B42318;
+@@ -2350,7 +2362,7 @@ button.b {
+ }
+ 
+ .h-captcha.failed:empty::before {
+-  content: "The security check could not load. Please email us instead.";
++  content: "The anti-spam check could not load. Please reload the page, or email us instead.";
+ }
+ 
+ /* Google map: when you paste the iframe into .map (see index.html) it fills the box */
+@@ -3052,6 +3064,52 @@ footer .logo svg {
+   }
+ }
+ 
++/* Page not found (the #notfound view; the separate 404.html has its own styles) */
++.nf {
++  display: grid;
++  align-items: center;
++  min-height: 82vh;
++  padding-top: clamp(130px, 17vw, 190px);
++  background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(6, 182, 212, .14), transparent 70%), var(--bg);
++}
++
++.nf h1 {
++  margin: 24px 0 0;
++  font-size: clamp(40px, 7vw, 88px);
++  line-height: .95;
++}
++
++.nf .row {
++  justify-content: flex-start;
++}
++
++/* Notice shown when the script did not start (see index.html, head and top of body) */
++.js-warn {
++  position: fixed;
++  left: 12px;
++  right: 12px;
++  bottom: 12px;
++  z-index: 9999;
++  max-width: 560px;
++  margin: 0 auto;
++  padding: 14px 18px;
++  border: 1px solid rgba(255, 90, 95, .5);
++  border-radius: 14px;
++  background: #1A0F14;
++  color: #FBE9EA;
++  font: 400 14px/1.5 var(--bd);
++  box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
++}
++
++.js-warn[hidden] {
++  display: none;
++}
++
++.js-warn a {
++  color: #fff;
++  text-decoration: underline;
++}
++
+ /* ==========================================================================
+    13. Animations (keyframes)
+    ========================================================================== */
+diff --git a/assets/js/main.js b/assets/js/main.js
+index 143bcca..3d90f81 100644
+--- a/assets/js/main.js
++++ b/assets/js/main.js
+@@ -4,7 +4,8 @@
+  *
+  * Contents
+  *   1. Helpers
+- *   2. Router (hash navigation between pages)
++ *  1b. Errors (what visitors see, what developers see)
++ *   2. Router (hash navigation between pages, and the "page not found" view)
+  *   3. Reveal on scroll
+  *   4. Canvas animations (hero radar, low-altitude demo)
+  *   5. Page widgets (back to top, scroll links, FAQ, form widgets)
+@@ -16,6 +17,7 @@
+  */
+ (() => {
+   'use strict';
++  window.anmayReady = true;   // tells the safety check in the head of index.html that this script has started
+ 
+   /* ===== 1. Helpers ===== */
+   const $ = (selector) => document.querySelector(selector);
+@@ -34,12 +36,42 @@
+     });
+   }
+ 
++  /* ===== 1b. Errors: what visitors see, what developers see ===== */
++  // Rule of this site: a visitor never sees a technical message (no "invalid access key", no status codes, no code
++  // errors). Visitors get a short friendly sentence and another way to reach you. The technical reason goes to the browser
++  // console (press F12) and, if you fill ERROR_REPORT_URL, it is also sent there once, so that you hear about the problem.
++  // ERROR_REPORT_URL: make a free webhook that accepts a POST with a text body (a Google Apps Script web app, a Make.com or
++  // Zapier "catch hook"), and paste its address between the quotes. Empty = reporting is off (the console still works).
++  const ERROR_REPORT_URL = '';
++  const MAX_REPORTS = 5;                              // at most 5 reports per visit, one per kind of problem
++  const reported = new Set();
++  function logProblem(kind, details) {
++    console.error('[anmay-site] ' + kind, details || '');
++    if (!ERROR_REPORT_URL || reported.has(kind) || reported.size >= MAX_REPORTS) return;
++    reported.add(kind);
++    try {
++      navigator.sendBeacon(ERROR_REPORT_URL, new Blob([JSON.stringify({
++        kind, details, page: location.href, time: new Date().toISOString(), browser: navigator.userAgent,
++      })], { type: 'text/plain' }));
++    } catch (error) { /* reporting must never break the site */ }
++  }
++  addEventListener('error', (e) => {                  // a mistake inside this script (never shown to the visitor)
++    if (e.filename && e.filename.includes('main.js')) logProblem('script-error', { message: e.message, line: e.lineno });
++  });
++  addEventListener('unhandledrejection', (e) => {
++    logProblem('script-rejection', { reason: String((e.reason && e.reason.message) || e.reason) });
++  });
++  const jsWarn = $('#js-warn');                       // the "page did not load completely" notice is not needed: we are running
++  if (jsWarn) jsWarn.hidden = true;
++
+   /* ===== 2. Router ===== */
+-  const PAGES = ['products', 'about', 'contact'];   // any other hash shows the home page
++  const PAGES = ['products', 'about', 'contact'];
++  const HOME_ADDRESSES = ['home', 'strike', 'approach'];   // these addresses show the home page; any other address shows "page not found"
++  const SITE_TITLE = document.title;
+   let pendingGen = null;                             // generation asked for by a #gen1 / #gen2 / #gen3 link
+ 
+   function route() {
+-    const hash = location.hash.slice(1) || 'home';
++    const hash = location.hash.slice(1).toLowerCase() || 'home';
+     // "#gen2" and friends: open the products page, then select that generation
+     if (/^gen[123]$/.test(hash)) {
+       pendingGen = hash;
+@@ -47,10 +79,14 @@
+       return;
+     }
+     const isPage = PAGES.includes(hash);
+-    $('#home').hidden = isPage;
+-    PAGES.forEach((id) => { $('#' + id).hidden = id !== hash; });
+-    const current = isPage ? hash : 'home';
++    const known = isPage || HOME_ADDRESSES.includes(hash);
++    if (!known) console.info('[anmay-site] unknown address: #' + hash + ' (the "page not found" view is shown)');
++    const shown = known ? hash : 'notfound';
++    $('#home').hidden = isPage || !known;
++    [...PAGES, 'notfound'].forEach((id) => { $('#' + id).hidden = id !== shown; });
++    const current = isPage ? hash : (known ? 'home' : '');
+     $$('.links a[data-p]').forEach((a) => a.classList.toggle('on', a.dataset.p === current));
++    document.title = known ? SITE_TITLE : 'Page not found | Anmay Defence';
+     $('header').classList.remove('open');
+     scrollTo({ top: 0, behavior: 'instant' });
+   }
+@@ -645,10 +681,17 @@
+       script.src = 'https://web3forms.com/client/script.js';
+       script.async = true;
+       script.defer = true;
+-      script.onerror = () => captchaBox.classList.add('failed');
++      script.onerror = () => {
++        captchaBox.classList.add('failed');
++        logProblem('captcha-script', 'https://web3forms.com/client/script.js could not be loaded (blocked by an add-on or network, or no connection)');
++      };
+       document.body.appendChild(script);
+       // if no box has appeared after 12 seconds (blocked by a browser add-on or a network), say so
+-      setTimeout(() => { if (!captchaBox.querySelector('iframe')) captchaBox.classList.add('failed'); }, 12000);
++      setTimeout(() => {
++        if (captchaBox.querySelector('iframe')) return;
++        captchaBox.classList.add('failed');
++        logProblem('captcha-missing', 'The hCaptcha box did not appear within 12 seconds');
++      }, 12000);
+     };
+     // start as soon as the Contact page is shown (the form is long, so we do not wait until the box scrolls into view)
+     new IntersectionObserver((entries, observer) => {
+@@ -748,11 +791,66 @@
+     if (consentBox.checked) setConsent(false);
+   });
+ 
++  /* ----- When sending fails: friendly words for the visitor, the real reason for the developer ----- */
++  // Visitors only ever read the sentences in MESSAGES. Change the wording here. The real reason (status code, the answer of
++  // Web3Forms, a hint how to fix it) is written to the console by fail() and, if ERROR_REPORT_URL is set, reported to you.
++  const MESSAGES = {
++    down: 'Sorry, we could not send your message right now. It is still in the form, so you can try again in a few minutes, or send it by email instead.',
++    offline: 'We could not connect to the internet. Please check your connection and try again. Your message is still in the form.',
++    slow: 'This is taking longer than usual. Please try again in a moment, or send your message by email instead.',
++    busy: 'Many messages were sent in a short time. Please wait a minute and try again.',
++    captcha: 'Please tick the box \u201cI am human\u201d again, then press Send.',
++  };
++  const fallbackBox = $('#fm-alt');
++  const hideFallback = () => { fallbackBox.hidden = true; };
++  const plainMessage = () => {                        // the whole enquiry as plain text (for the email link and the copy button)
++    const picked = contactForm.querySelector('input[name=gen]:checked');
++    const rows = [['Name', tidy('f1')], ['Organisation', tidy('f3')], ['Email', tidy('f2')], ['Phone', tidy('f4')],
++      ['Interested in', picked ? picked.nextElementSibling.textContent.trim() : '']];
++    return rows.filter(([, value]) => value).map(([label, value]) => label + ': ' + value).join('\n') + '\n\nMessage:\n' + tidy('f5');
++  };
++  const showFallback = () => {
++    $('#fm-mail').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Enquiry from the Anmay Defence website') +
++      '&body=' + encodeURIComponent(plainMessage().replace(/\n/g, '\r\n'));
++    fallbackBox.hidden = false;
++  };
++  const explain = (status, text) => {                 // for the developer only (console)
++    if (/access.?key/i.test(text) || status === 401 || status === 403) return 'Web3Forms did not accept the access key. Check name="access_key" in index.html, and that the key was created for the right email address.';
++    if (/captcha/i.test(text)) return 'hCaptcha was refused. Check the hCaptcha setting of this form in https://app.web3forms.com';
++    if (status === 429) return 'Web3Forms is limiting how many messages arrive. Wait a little, or check your plan.';
++    if (status >= 500) return 'Web3Forms had a server problem. Nothing to fix on the site; it should pass.';
++    return 'Web3Forms gave an unexpected answer. See "answer" for the details.';
++  };
++  const fail = (kind, technical) => {                 // kind: down | offline | slow | busy | captcha
++    logProblem('form-' + kind, technical);
++    showFormMessage(MESSAGES[kind]);
++    if (kind !== 'captcha' && kind !== 'busy') showFallback();
++  };
++  $('#fm-copy').onclick = async (e) => {
++    const button = e.currentTarget;
++    const label = button.textContent;
++    const text = plainMessage();
++    try {
++      await navigator.clipboard.writeText(text);
++    } catch (error) {                                 // old browser or no permission: use the old way
++      const area = document.createElement('textarea');
++      area.value = text;
++      area.style.cssText = 'position:fixed;opacity:0';
++      document.body.appendChild(area);
++      area.select();
++      try { document.execCommand('copy'); } catch (copyError) { /* nothing more we can do */ }
++      area.remove();
++    }
++    button.textContent = 'Copied';
++    setTimeout(() => { button.textContent = label; }, 2200);
++  };
++
+   let sending = false;
+   contactForm.onsubmit = async (e) => {
+     e.preventDefault();
+     if (sending) return;                              // the message is already on its way
+     showFormMessage('');
++    hideFallback();
+     if (!checkAll()) {
+       showFormMessage('Please check the fields marked in red.');
+       return;
+@@ -761,8 +859,7 @@
+     if (data.get('botcheck')) return;                 // the hidden trap box was ticked: it is a bot, ignore it
+     const key = String(data.get('access_key') || '').trim();
+     if (!key || key === 'YOUR_ACCESS_KEY_HERE') {
+-      console.warn('[contact form] Add your Web3Forms access key in index.html (input name="access_key").');
+-      showFormMessage('The contact form is not switched on yet. Please write to us at ' + CONTACT_EMAIL + '.');
++      fail('down', 'The Web3Forms access key is not set. Add your key in index.html (input name="access_key").');
+       return;
+     }
+     // hCaptcha: the box puts its answer in this hidden field. Empty = the visitor has not ticked "I am human" yet.
+@@ -787,6 +884,10 @@
+     delete payload.botcheck;
+     payload.interested_in = picked ? picked.nextElementSibling.textContent.trim() : '';
+ 
++    if (navigator.onLine === false) {
++      fail('offline', 'The browser reports that it is offline.');
++      return;
++    }
+     const button = contactForm.querySelector('[type=submit]');
+     sending = true;
+     button.classList.add('ld');
+@@ -802,12 +903,14 @@
+       const result = await response.json().catch(() => ({}));
+       if (response.ok && result.success) {
+         contactForm.classList.add('ok');              // shows the "Message sent" panel
++        hideFallback();
+       } else {
+-        const reason = (result.message || 'Sorry, the message could not be sent').replace(/[\s.!?]+$/, '');
+-        showFormMessage(reason + '. Please try again, or write to us at ' + CONTACT_EMAIL + '.');
++        const text = String(result.message || '');
++        const kind = response.status === 429 ? 'busy' : (/captcha/i.test(text) && captchaAnswer ? 'captcha' : 'down');
++        fail(kind, { status: response.status, answer: result, hint: explain(response.status, text) });
+       }
+     } catch (error) {
+-      showFormMessage('We could not reach the server. Please check your internet connection and try again, or write to us at ' + CONTACT_EMAIL + '.');
++      fail(error && error.name === 'AbortError' ? 'slow' : 'offline', { error: String(error), hint: 'No answer from api.web3forms.com (no connection, blocked, or more than 15 seconds).' });
+     } finally {
+       clearTimeout(timer);
+       sending = false;
+@@ -820,6 +923,7 @@
+     contactForm.reset();
+     contactForm.classList.remove('ok');
+     showFormMessage('');
++    hideFallback();
+     ['f1', 'f2', 'f4', 'f5'].forEach((id) => setError(id, ''));
+     setPair(false);
+     setConsent(false);
+@@ -956,7 +1060,7 @@
+       return;
+     }
+     img.classList.add('img-broken');
+-    console.warn('[images] could not load:', img.getAttribute('src'));
++    logProblem('image-failed', { src: img.getAttribute('src') });
+   };
+   addEventListener('error', (e) => {
+     if (e.target instanceof HTMLImageElement) imageFailed(e.target);
+diff --git a/docs/error-handling.md b/docs/error-handling.md
+new file mode 100644
+index 0000000..a0aa7b0
+--- /dev/null
++++ b/docs/error-handling.md
+@@ -0,0 +1,46 @@
++# Error handling: what visitors see, what you see
++
++**Rule:** a visitor never reads a technical message ("Invalid access key", status codes, script errors).
++A visitor gets one friendly sentence and another way to reach you. The technical reason goes to the browser console
++(press F12, open Console, look for lines that start with `[anmay-site]`). If you set `ERROR_REPORT_URL` in
++`assets/js/main.js` (section 1b), the reason is also sent to your webhook: once per kind of problem, 5 reports per visit at most.
++The report is a text body with JSON: `kind`, `details`, `page`, `time`, `browser`.
++
++## Contact form
++
++| What happened | Visitor sees | Other ways offered | You see in the console |
++|---|---|---|---|
++| Access key wrong, or not set yet | "Sorry, we could not send your message right now. It is still in the form..." | email link, copy button | `form-down` and a hint: "Web3Forms did not accept the access key..." |
++| Web3Forms is down, or any unknown answer | the same sentence | the same | `form-down`, the status code and the answer |
++| Too many messages (429) | "Many messages were sent in a short time. Please wait a minute..." | none | `form-busy` |
++| hCaptcha refused | "Please tick the box "I am human" again, then press Send." (the box is reset) | none | `form-captcha` |
++| hCaptcha could not load (add-on, firewall) | in the box: "The anti-spam check could not load. Please reload the page, or email us instead." | email link | `captcha-script` or `captcha-missing` |
++| No internet, or the browser is offline | "We could not connect to the internet..." | email link, copy button | `form-offline` |
++| No answer for 15 seconds | "This is taking longer than usual..." | email link, copy button | `form-slow` |
++| A field is wrong | a message under that field (unchanged) | none | none |
++
++The visitor's text is never lost: it stays in the form. "Send it by email instead" opens the visitor's email app with the
++enquiry already typed. "Copy my message" copies it as plain text.
++
++## Pages that do not exist
++- **Inside the site:** an address after `#` that is not a page (for example `/#prodcuts`) shows "We could not find that page"
++  with buttons to the real pages. Real addresses: `#home #products #about #contact #gen1 #gen2 #gen3` (and `#strike`,
++  `#approach`, which show the home page). Capital letters do not matter.
++- **On the server:** `404.html` is shown by GitHub Pages, Netlify, Cloudflare Pages and Vercel when a file does not exist.
++  Check `SITE_ROOT` inside it if the site lives in a sub-folder. A plain local server (`python -m http.server`) shows its own
++  grey error page instead of `404.html`; that is normal.
++
++## If the script itself does not load
++After 8 seconds without the script, the page shows all its content (nothing stays invisible) and a small notice:
++"This page did not load completely... write to us at info@...". The same notice shows when JavaScript is switched off.
++
++## Where to change things
++- Friendly sentences: `MESSAGES` in `assets/js/main.js` (section 5b).
++- Email address: `CONTACT_EMAIL` in `assets/js/main.js`, and the two notices at the top of `<body>` in `index.html`.
++- Reporting to yourself: `ERROR_REPORT_URL` in `assets/js/main.js` (section 1b).
++
++## How to test it yourself
++1. Wrong key: type any text in `name="access_key"`, send a message. You see the friendly sentence and the email link; the console shows the hint.
++2. Offline: Chrome DevTools, Network tab, choose "Offline", send a message.
++3. Unknown page: open `/#nothing-here`.
++4. Script failure: in DevTools, Network tab, right-click `main.js`, "Block request URL", reload, wait 8 seconds.
+diff --git a/index.html b/index.html
+index 287c907..7dc427e 100644
+--- a/index.html
++++ b/index.html
+@@ -7,16 +7,21 @@
+     <meta name="description" content="Anmay Defence develops indigenous autonomous defence technologies, including the S.T.R.I.K.E. counter-drone platform.">
+     <meta name="theme-color" content="#0B1220">
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B1220'/%3E%3Cg fill='none' stroke='%2306B6D4' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3Cpath d='M12 12l6-6'/%3E%3C/g%3E%3C/svg%3E">
+-    <script>document.documentElement.className='js'</script>
+-    <link rel="stylesheet" href="assets/css/styles.css?v=20261212b">
++    <!-- 'js' lets the CSS hide things that the script reveals later. If the script has not started after 8 seconds (blocked, or the
++         connection failed), 'js' is removed so everything is simply visible, and a small notice appears (see #js-warn below). -->
++    <script>document.documentElement.className='js';setTimeout(function(){if(!window.anmayReady){document.documentElement.className='';var n=document.getElementById('js-warn');if(n)n.hidden=false}},8000)</script>
++    <link rel="stylesheet" href="assets/css/styles.css?v=20261213">
+     <!-- Fonts are hosted inside this project (assets/fonts): no Google request, no extra connection.
+          The two files below are needed on the first screen, so the browser starts loading them at once.
+          (They come after the stylesheet on purpose, so the stylesheet is asked for first.) -->
+     <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+     <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+-    <script src="assets/js/main.js?v=20261212b" defer></script>
++    <script src="assets/js/main.js?v=20261213" defer></script>
+   </head>
+   <body>
++    <!-- Notice for visitors when the script did not start (see the head) or JavaScript is switched off. Change the email here too if it changes. -->
++    <div class="js-warn" id="js-warn" role="status" hidden>This page did not load completely, so some buttons may not work. Please reload the page, or write to us at <a href="mailto:info@anmaydefence.com">info@anmaydefence.com</a>.</div>
++    <noscript><div class="js-warn" role="status">This website needs JavaScript to open its pages. Please switch it on, or write to us at <a href="mailto:info@anmaydefence.com">info@anmaydefence.com</a>.</div></noscript>
+     <!-- ===== SVG icon sprite (icons are referenced by id from the pages) ===== -->
+     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="u"><circle cx="160" cy="150" r="62" opacity=".3"/><circle cx="160" cy="150" r="104" opacity=".15"/><path d="M118 192h84l-14-32h-56z" fill="#0B1220"/><path d="M160 160v-48"/><rect x="130" y="80" width="60" height="32" rx="9" fill="#0B1220"/><circle cx="160" cy="96" r="8"/><path d="M198 94l28-20M226 74a26 26 0 0 1 4 34"/></g>
+@@ -1088,6 +1093,10 @@
+                 name and message are required; email OR phone (at least one, and it must look real); the tick box is
+                 required; the "I am human" box is required. Empty fields are not sent. The tick box arrives in your email
+                 as "consent: Agreed".
++              - When sending fails, the visitor sees only a friendly sentence plus two other ways to reach you ("Send it by
++                email instead" and "Copy my message"). Technical reasons (wrong access key, captcha refused, server down)
++                are never shown to visitors: they go to the browser console, and to ERROR_REPORT_URL if you set it
++                (main.js, section 1b). More in docs/error-handling.md.
+               - hCaptcha (the "I am human" box above the Send button) is switched on in the page. ONE STEP IS LEFT FOR YOU:
+                 open https://app.web3forms.com, click your form and choose hCaptcha as the captcha.
+                 Until you do that, the box is shown but Web3Forms does not check it.
+@@ -1143,6 +1152,11 @@
+             <!-- hCaptcha: the Web3Forms script finds this div and draws the "I am human" box inside it. Keep data-captcha="true". -->
+             <div class="h-captcha" data-captcha="true"></div>
+             <p class="fm-msg" id="fm-msg" role="alert" hidden></p>
++            <!-- Shown only when sending failed. The email link is filled with the visitor's message by main.js (section 5b). -->
++            <div class="fm-alt" id="fm-alt" hidden>
++              <a class="b g s" id="fm-mail" href="mailto:info@anmaydefence.com">Send it by email instead</a>
++              <button class="b g s" type="button" id="fm-copy">Copy my message</button>
++            </div>
+             <button class="b p big" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+             <div class="ok-p" role="status">
+               <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M16 29l8 8 16-17"/></svg>
+@@ -1241,6 +1255,22 @@
+         </div>
+       </section>
+     </main>
++    <!-- ===== Page: Not found. The router in main.js shows this when the address after # is not a page of this site ===== -->
++    <main id="notfound" hidden>
++      <section class="nf">
++        <div class="w">
++          <span class="tag">Error 404</span>
++          <h1>We could not find that page.</h1>
++          <p>The link may be old, or it may have a typing mistake. Please go back to the home page, or choose one of the pages below.</p>
++          <div class="row">
++            <a class="b p" href="#home">Back to home</a>
++            <a class="b g" href="#products">Products</a>
++            <a class="b g" href="#about">About Us</a>
++            <a class="b g" href="#contact">Contact Us</a>
++          </div>
++        </div>
++      </section>
++    </main>
+     <!-- ===== Footer ===== -->
+     <footer>
+       <div class="w">

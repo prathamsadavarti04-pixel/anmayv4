@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Anmay Defence</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B1220">
+  <!--
+    404 PAGE. Hosts such as GitHub Pages, Netlify, Cloudflare Pages and Vercel show this file when an address does not exist.
+    It needs no outside files, so it works at any address depth (for example /a/b/c).
+    ONE THING TO CHECK: SITE_ROOT in the script at the bottom. Keep "/" when the site is at the top of its domain, or use
+    "/folder-name/" when it lives in a sub-folder (for example https://name.github.io/folder-name/).
+  -->
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      display: grid; place-items: center; min-height: 100vh; padding: 32px 20px;
+      background: radial-gradient(ellipse 60% 50% at 80% 18%, rgba(6, 182, 212, .16), transparent 70%), #0B1220;
+      color: #D3DCE8; font: 400 17px/1.7 'IBM Plex Sans', system-ui, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    main { position: relative; width: min(100%, 620px); }
+    .ring { position: absolute; right: -40px; top: -110px; width: 280px; height: 280px; opacity: .5; pointer-events: none; }
+    .ring .sweep { transform-origin: 100px 100px; animation: spin 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tag {
+      display: inline-block; padding: 8px 18px; border: 1px solid rgba(6, 182, 212, .5); border-radius: 999px;
+      background: rgba(6, 182, 212, .08); color: #06B6D4; font: 700 13px/1 'IBM Plex Sans', system-ui, sans-serif;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 22px 0 0; color: #fff; text-transform: uppercase; font-weight: 800; font-size: clamp(42px, 9vw, 84px); line-height: .95;
+      font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+    }
+    p { margin: 18px 0 0; max-width: 52ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .links a {
+      display: inline-flex; align-items: center; padding: 14px 24px; border: 1.5px solid rgba(226, 232, 240, .45); border-radius: 999px;
+      color: #E2E8F0; font: 700 15px/1 'IBM Plex Sans', system-ui, sans-serif; text-decoration: none;
+    }
+    .links a.go { border-color: transparent; background: #06B6D4; color: #04222B; }
+    .links a:hover { filter: brightness(1.12); }
+    .links a:focus-visible { outline: 3px solid #67E8F9; outline-offset: 3px; }
+    .brand { margin-top: 44px; color: #7C8AA0; font: 700 13px/1 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    @media (prefers-reduced-motion: reduce) { .ring .sweep { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="ring" viewBox="0 0 200 200" fill="none" stroke="#06B6D4" stroke-width="1.2" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" opacity=".5"/><circle cx="100" cy="100" r="62" opacity=".4"/><circle cx="100" cy="100" r="32" opacity=".5"/>
+      <path d="M100 8v184M8 100h184" opacity=".25"/>
+      <path class="sweep" d="M100 100L100 8A92 92 0 0 1 165 35Z" fill="rgba(6,182,212,.22)" stroke="none"/>
+    </svg>
+    <span class="tag">Error 404</span>
+    <h1>We could not find that page.</h1>
+    <p>The link may be old, or it may have a typing mistake. Please go back to the home page, or choose one of the pages below.</p>
+    <nav class="links" aria-label="Pages">
+      <a class="go" href="/" data-to="">Back to home</a>
+      <a href="/#products" data-to="products">Products</a>
+      <a href="/#about" data-to="about">About Us</a>
+      <a href="/#contact" data-to="contact">Contact Us</a>
+    </nav>
+    <div class="brand">Anmay Defence</div>
+  </main>
+  <script>
+    // SITE_ROOT: "/" if the site is at the top of its domain, "/folder-name/" if it lives in a sub-folder.
+    var SITE_ROOT = '/';
+    (function () {
+      var links = document.querySelectorAll('a[data-to]');
+      for (var i = 0; i < links.length; i++) links[i].href = SITE_ROOT + (links[i].getAttribute('data-to') ? '#' + links[i].getAttribute('data-to') : '');
+      // use the site fonts when they can be reached (optional: without them the page uses system fonts)
+      var style = document.createElement('style');
+      style.textContent =
+        "@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(" + SITE_ROOT + "assets/fonts/barlow-condensed-800.woff2) format('woff2')}" +
+        "@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(" + SITE_ROOT + "assets/fonts/ibm-plex-sans-400.woff2) format('woff2')}";
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>

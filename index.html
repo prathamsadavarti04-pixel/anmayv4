@@ -7,16 +7,21 @@
     <meta name="description" content="Anmay Defence develops indigenous autonomous defence technologies, including the S.T.R.I.K.E. counter-drone platform.">
     <meta name="theme-color" content="#0B1220">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B1220'/%3E%3Cg fill='none' stroke='%2306B6D4' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3Cpath d='M12 12l6-6'/%3E%3C/g%3E%3C/svg%3E">
-    <script>document.documentElement.className='js'</script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261212b">
+    <!-- 'js' lets the CSS hide things that the script reveals later. If the script has not started after 8 seconds (blocked, or the
+         connection failed), 'js' is removed so everything is simply visible, and a small notice appears (see #js-warn below). -->
+    <script>document.documentElement.className='js';setTimeout(function(){if(!window.anmayReady){document.documentElement.className='';var n=document.getElementById('js-warn');if(n)n.hidden=false}},8000)</script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261213">
     <!-- Fonts are hosted inside this project (assets/fonts): no Google request, no extra connection.
          The two files below are needed on the first screen, so the browser starts loading them at once.
          (They come after the stylesheet on purpose, so the stylesheet is asked for first.) -->
     <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="assets/js/main.js?v=20261212b" defer></script>
+    <script src="assets/js/main.js?v=20261213" defer></script>
   </head>
   <body>
+    <!-- Notice for visitors when the script did not start (see the head) or JavaScript is switched off. Change the email here too if it changes. -->
+    <div class="js-warn" id="js-warn" role="status" hidden>This page did not load completely, so some buttons may not work. Please reload the page, or write to us at <a href="mailto:info@anmaydefence.com">info@anmaydefence.com</a>.</div>
+    <noscript><div class="js-warn" role="status">This website needs JavaScript to open its pages. Please switch it on, or write to us at <a href="mailto:info@anmaydefence.com">info@anmaydefence.com</a>.</div></noscript>
     <!-- ===== SVG icon sprite (icons are referenced by id from the pages) ===== -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="u"><circle cx="160" cy="150" r="62" opacity=".3"/><circle cx="160" cy="150" r="104" opacity=".15"/><path d="M118 192h84l-14-32h-56z" fill="#0B1220"/><path d="M160 160v-48"/><rect x="130" y="80" width="60" height="32" rx="9" fill="#0B1220"/><circle cx="160" cy="96" r="8"/><path d="M198 94l28-20M226 74a26 26 0 0 1 4 34"/></g>
@@ -1074,6 +1079,10 @@
                 name and message are required; email OR phone (at least one, and it must look real); the tick box is
                 required; the "I am human" box is required. Empty fields are not sent. The tick box arrives in your email
                 as "consent: Agreed".
+              - When sending fails, the visitor sees only a friendly sentence plus two other ways to reach you ("Send it by
+                email instead" and "Copy my message"). Technical reasons (wrong access key, captcha refused, server down)
+                are never shown to visitors: they go to the browser console, and to ERROR_REPORT_URL if you set it
+                (main.js, section 1b). More in docs/error-handling.md.
               - hCaptcha (the "I am human" box above the Send button) is switched on in the page. ONE STEP IS LEFT FOR YOU:
                 open https://app.web3forms.com, click your form and choose hCaptcha as the captcha.
                 Until you do that, the box is shown but Web3Forms does not check it.
@@ -1129,6 +1138,11 @@
             <!-- hCaptcha: the Web3Forms script finds this div and draws the "I am human" box inside it. Keep data-captcha="true". -->
             <div class="h-captcha" data-captcha="true"></div>
             <p class="fm-msg" id="fm-msg" role="alert" hidden></p>
+            <!-- Shown only when sending failed. The email link is filled with the visitor's message by main.js (section 5b). -->
+            <div class="fm-alt" id="fm-alt" hidden>
+              <a class="b g s" id="fm-mail" href="mailto:info@anmaydefence.com">Send it by email instead</a>
+              <button class="b g s" type="button" id="fm-copy">Copy my message</button>
+            </div>
             <button class="b p big" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <div class="ok-p" role="status">
               <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M16 29l8 8 16-17"/></svg>
@@ -1224,6 +1238,22 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Page: Not found. The router in main.js shows this when the address after # is not a page of this site ===== -->
+    <main id="notfound" hidden>
+      <section class="nf">
+        <div class="w">
+          <span class="tag">Error 404</span>
+          <h1>We could not find that page.</h1>
+          <p>The link may be old, or it may have a typing mistake. Please go back to the home page, or choose one of the pages below.</p>
+          <div class="row">
+            <a class="b p" href="#home">Back to home</a>
+            <a class="b g" href="#products">Products</a>
+            <a class="b g" href="#about">About Us</a>
+            <a class="b g" href="#contact">Contact Us</a>
           </div>
         </div>
       </section>

@@ -4,7 +4,8 @@
  *
  * Contents
  *   1. Helpers
- *   2. Router (hash navigation between pages)
+ *  1b. Errors (what visitors see, what developers see)
+ *   2. Router (hash navigation between pages, and the "page not found" view)
  *   3. Reveal on scroll
  *   4. Canvas animations (hero radar, low-altitude demo)
  *   5. Page widgets (back to top, scroll links, FAQ, form widgets)
@@ -16,6 +17,7 @@
  */
 (() => {
   'use strict';
+  window.anmayReady = true;   // tells the safety check in the head of index.html that this script has started
 
   /* ===== 1. Helpers ===== */
   const $ = (selector) => document.querySelector(selector);
@@ -34,12 +36,42 @@
     });
   }
 
+  /* ===== 1b. Errors: what visitors see, what developers see ===== */
+  // Rule of this site: a visitor never sees a technical message (no "invalid access key", no status codes, no code
+  // errors). Visitors get a short friendly sentence and another way to reach you. The technical reason goes to the browser
+  // console (press F12) and, if you fill ERROR_REPORT_URL, it is also sent there once, so that you hear about the problem.
+  // ERROR_REPORT_URL: make a free webhook that accepts a POST with a text body (a Google Apps Script web app, a Make.com or
+  // Zapier "catch hook"), and paste its address between the quotes. Empty = reporting is off (the console still works).
+  const ERROR_REPORT_URL = '';
+  const MAX_REPORTS = 5;                              // at most 5 reports per visit, one per kind of problem
+  const reported = new Set();
+  function logProblem(kind, details) {
+    console.error('[anmay-site] ' + kind, details || '');
+    if (!ERROR_REPORT_URL || reported.has(kind) || reported.size >= MAX_REPORTS) return;
+    reported.add(kind);
+    try {
+      navigator.sendBeacon(ERROR_REPORT_URL, new Blob([JSON.stringify({
+        kind, details, page: location.href, time: new Date().toISOString(), browser: navigator.userAgent,
+      })], { type: 'text/plain' }));
+    } catch (error) { /* reporting must never break the site */ }
+  }
+  addEventListener('error', (e) => {                  // a mistake inside this script (never shown to the visitor)
+    if (e.filename && e.filename.includes('main.js')) logProblem('script-error', { message: e.message, line: e.lineno });
+  });
+  addEventListener('unhandledrejection', (e) => {
+    logProblem('script-rejection', { reason: String((e.reason && e.reason.message) || e.reason) });
+  });
+  const jsWarn = $('#js-warn');                       // the "page did not load completely" notice is not needed: we are running
+  if (jsWarn) jsWarn.hidden = true;
+
   /* ===== 2. Router ===== */
-  const PAGES = ['products', 'about', 'contact'];   // any other hash shows the home page
+  const PAGES = ['products', 'about', 'contact'];
+  const HOME_ADDRESSES = ['home', 'strike', 'approach'];   // these addresses show the home page; any other address shows "page not found"
+  const SITE_TITLE = document.title;
   let pendingGen = null;                             // generation asked for by a #gen1 / #gen2 / #gen3 link
 
   function route() {
-    const hash = location.hash.slice(1) || 'home';
+    const hash = location.hash.slice(1).toLowerCase() || 'home';
     // "#gen2" and friends: open the products page, then select that generation
     if (/^gen[123]$/.test(hash)) {
       pendingGen = hash;
@@ -47,10 +79,14 @@
       return;
     }
     const isPage = PAGES.includes(hash);
-    $('#home').hidden = isPage;
-    PAGES.forEach((id) => { $('#' + id).hidden = id !== hash; });
-    const current = isPage ? hash : 'home';
+    const known = isPage || HOME_ADDRESSES.includes(hash);
+    if (!known) console.info('[anmay-site] unknown address: #' + hash + ' (the "page not found" view is shown)');
+    const shown = known ? hash : 'notfound';
+    $('#home').hidden = isPage || !known;
+    [...PAGES, 'notfound'].forEach((id) => { $('#' + id).hidden = id !== shown; });
+    const current = isPage ? hash : (known ? 'home' : '');
     $$('.links a[data-p]').forEach((a) => a.classList.toggle('on', a.dataset.p === current));
+    document.title = known ? SITE_TITLE : 'Page not found | Anmay Defence';
     $('header').classList.remove('open');
     scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -645,10 +681,17 @@
       script.src = 'https://web3forms.com/client/script.js';
       script.async = true;
       script.defer = true;
-      script.onerror = () => captchaBox.classList.add('failed');
+      script.onerror = () => {
+        captchaBox.classList.add('failed');
+        logProblem('captcha-script', 'https://web3forms.com/client/script.js could not be loaded (blocked by an add-on or network, or no connection)');
+      };
       document.body.appendChild(script);
       // if no box has appeared after 12 seconds (blocked by a browser add-on or a network), say so
-      setTimeout(() => { if (!captchaBox.querySelector('iframe')) captchaBox.classList.add('failed'); }, 12000);
+      setTimeout(() => {
+        if (captchaBox.querySelector('iframe')) return;
+        captchaBox.classList.add('failed');
+        logProblem('captcha-missing', 'The hCaptcha box did not appear within 12 seconds');
+      }, 12000);
     };
     // start as soon as the Contact page is shown (the form is long, so we do not wait until the box scrolls into view)
     new IntersectionObserver((entries, observer) => {
@@ -748,11 +791,66 @@
     if (consentBox.checked) setConsent(false);
   });
 
+  /* ----- When sending fails: friendly words for the visitor, the real reason for the developer ----- */
+  // Visitors only ever read the sentences in MESSAGES. Change the wording here. The real reason (status code, the answer of
+  // Web3Forms, a hint how to fix it) is written to the console by fail() and, if ERROR_REPORT_URL is set, reported to you.
+  const MESSAGES = {
+    down: 'Sorry, we could not send your message right now. It is still in the form, so you can try again in a few minutes, or send it by email instead.',
+    offline: 'We could not connect to the internet. Please check your connection and try again. Your message is still in the form.',
+    slow: 'This is taking longer than usual. Please try again in a moment, or send your message by email instead.',
+    busy: 'Many messages were sent in a short time. Please wait a minute and try again.',
+    captcha: 'Please tick the box \u201cI am human\u201d again, then press Send.',
+  };
+  const fallbackBox = $('#fm-alt');
+  const hideFallback = () => { fallbackBox.hidden = true; };
+  const plainMessage = () => {                        // the whole enquiry as plain text (for the email link and the copy button)
+    const picked = contactForm.querySelector('input[name=gen]:checked');
+    const rows = [['Name', tidy('f1')], ['Organisation', tidy('f3')], ['Email', tidy('f2')], ['Phone', tidy('f4')],
+      ['Interested in', picked ? picked.nextElementSibling.textContent.trim() : '']];
+    return rows.filter(([, value]) => value).map(([label, value]) => label + ': ' + value).join('\n') + '\n\nMessage:\n' + tidy('f5');
+  };
+  const showFallback = () => {
+    $('#fm-mail').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Enquiry from the Anmay Defence website') +
+      '&body=' + encodeURIComponent(plainMessage().replace(/\n/g, '\r\n'));
+    fallbackBox.hidden = false;
+  };
+  const explain = (status, text) => {                 // for the developer only (console)
+    if (/access.?key/i.test(text) || status === 401 || status === 403) return 'Web3Forms did not accept the access key. Check name="access_key" in index.html, and that the key was created for the right email address.';
+    if (/captcha/i.test(text)) return 'hCaptcha was refused. Check the hCaptcha setting of this form in https://app.web3forms.com';
+    if (status === 429) return 'Web3Forms is limiting how many messages arrive. Wait a little, or check your plan.';
+    if (status >= 500) return 'Web3Forms had a server problem. Nothing to fix on the site; it should pass.';
+    return 'Web3Forms gave an unexpected answer. See "answer" for the details.';
+  };
+  const fail = (kind, technical) => {                 // kind: down | offline | slow | busy | captcha
+    logProblem('form-' + kind, technical);
+    showFormMessage(MESSAGES[kind]);
+    if (kind !== 'captcha' && kind !== 'busy') showFallback();
+  };
+  $('#fm-copy').onclick = async (e) => {
+    const button = e.currentTarget;
+    const label = button.textContent;
+    const text = plainMessage();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (error) {                                 // old browser or no permission: use the old way
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); } catch (copyError) { /* nothing more we can do */ }
+      area.remove();
+    }
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = label; }, 2200);
+  };
+
   let sending = false;
   contactForm.onsubmit = async (e) => {
     e.preventDefault();
     if (sending) return;                              // the message is already on its way
     showFormMessage('');
+    hideFallback();
     if (!checkAll()) {
       showFormMessage('Please check the fields marked in red.');
       return;
@@ -761,8 +859,7 @@
     if (data.get('botcheck')) return;                 // the hidden trap box was ticked: it is a bot, ignore it
     const key = String(data.get('access_key') || '').trim();
     if (!key || key === 'YOUR_ACCESS_KEY_HERE') {
-      console.warn('[contact form] Add your Web3Forms access key in index.html (input name="access_key").');
-      showFormMessage('The contact form is not switched on yet. Please write to us at ' + CONTACT_EMAIL + '.');
+      fail('down', 'The Web3Forms access key is not set. Add your key in index.html (input name="access_key").');
       return;
     }
     // hCaptcha: the box puts its answer in this hidden field. Empty = the visitor has not ticked "I am human" yet.
@@ -787,6 +884,10 @@
     delete payload.botcheck;
     payload.interested_in = picked ? picked.nextElementSibling.textContent.trim() : '';
 
+    if (navigator.onLine === false) {
+      fail('offline', 'The browser reports that it is offline.');
+      return;
+    }
     const button = contactForm.querySelector('[type=submit]');
     sending = true;
     button.classList.add('ld');
@@ -802,12 +903,14 @@
       const result = await response.json().catch(() => ({}));
       if (response.ok && result.success) {
         contactForm.classList.add('ok');              // shows the "Message sent" panel
+        hideFallback();
       } else {
-        const reason = (result.message || 'Sorry, the message could not be sent').replace(/[\s.!?]+$/, '');
-        showFormMessage(reason + '. Please try again, or write to us at ' + CONTACT_EMAIL + '.');
+        const text = String(result.message || '');
+        const kind = response.status === 429 ? 'busy' : (/captcha/i.test(text) && captchaAnswer ? 'captcha' : 'down');
+        fail(kind, { status: response.status, answer: result, hint: explain(response.status, text) });
       }
     } catch (error) {
-      showFormMessage('We could not reach the server. Please check your internet connection and try again, or write to us at ' + CONTACT_EMAIL + '.');
+      fail(error && error.name === 'AbortError' ? 'slow' : 'offline', { error: String(error), hint: 'No answer from api.web3forms.com (no connection, blocked, or more than 15 seconds).' });
     } finally {
       clearTimeout(timer);
       sending = false;
@@ -820,6 +923,7 @@
     contactForm.reset();
     contactForm.classList.remove('ok');
     showFormMessage('');
+    hideFallback();
     ['f1', 'f2', 'f4', 'f5'].forEach((id) => setError(id, ''));
     setPair(false);
     setConsent(false);
@@ -956,7 +1060,7 @@
       return;
     }
     img.classList.add('img-broken');
-    console.warn('[images] could not load:', img.getAttribute('src'));
+    logProblem('image-failed', { src: img.getAttribute('src') });
   };
   addEventListener('error', (e) => {
     if (e.target instanceof HTMLImageElement) imageFailed(e.target);
